@@ -21,7 +21,13 @@ import WidgetKit
                 if p == .background { Background.plan(); Boards.renew() }
             }
     }
-    private var pages: some View { ShellView(shell: delegate.shell).ignoresSafeArea().onOpenURL { delegate.shell.open("#/" + $0.path().trimmingCharacters(in: CharacterSet(charactersIn: "/"))) } }
+    private var pages: some View {
+        ShellView(shell: delegate.shell).ignoresSafeArea().onOpenURL { u in
+            // any website can call such a link, so only the places of the widgets are let in
+            let p = u.path().trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+            if p == "widgets" || VKind.allCases.contains(where: { $0.page == p }) { delegate.shell.open("#/" + p) }
+        }
+    }
 }
 
 /// The widgets on the home screen get new numbers.

@@ -245,7 +245,7 @@ struct VBoard: View {
     // MARK: whole pages (iOS 27)
 
     private func cell(_ l: String, _ v: String, _ s: String) -> some View {
-        VStack(alignment: .leading, spacing: 1) { small(l, 11); num(v, "", 17); small(s, 10.5) }.padding(9).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).background(ink.card2.a(0.8), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        VStack(alignment: .leading, spacing: 1) { small(l, 11).lineLimit(1).minimumScaleFactor(0.7); num(v, "", 17); small(s, 10.5).lineLimit(1).minimumScaleFactor(0.7) }.padding(9).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).background(ink.card2.a(0.8), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
     private func lab(_ f: VFeed) -> some View {
         let next = f.today(now) ? f.meds.first { $0.state.isEmpty } : nil
