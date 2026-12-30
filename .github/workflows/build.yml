@@ -8,7 +8,7 @@ jobs:
   app:
     # My Home needs Xcode 27 for its full page widgets (iOS 27)
     runs-on: ${{ contains(github.event.head_commit.message, '[home]') && 'xcode-27' || 'macos-latest' }}
-    timeout-minutes: 20
+    timeout-minutes: 90
     # "[home]" in the message: only My Home, "[btc]": only BTC Terminal. Without them: all three
     env: { HOUSE: "${{ contains(github.event.head_commit.message, '[home]') }}", BTC: "${{ contains(github.event.head_commit.message, '[btc]') }}" }
     steps:
