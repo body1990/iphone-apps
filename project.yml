@@ -1,0 +1,150 @@
+name: Apps
+options:
+  deploymentTarget: { iOS: "17.0" }
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  MyHealth:
+    type: application
+    platform: iOS
+    sources: [Shared, Health, { path: ci/health/www, type: folder, buildPhase: resources }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.myhealth.test
+        MARKETING_VERSION: "1.1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: Health/Health.entitlements
+    info:
+      path: Health/Info.plist
+      properties:
+        CFBundleDisplayName: My Health
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [fetch, processing]
+        BGTaskSchedulerPermittedIdentifiers: [app.myhealth.refresh]
+        NSHealthShareUsageDescription: Shows and explains your values. They go only to your own Pi at home.
+        NSHealthUpdateUsageDescription: Only used for tests. The app never writes into Apple Health.
+        NSFaceIDUsageDescription: Keeps your health data to yourself.
+        NSCameraUsageDescription: Takes a photo of a blood test, so your Pi can read it.
+        NSAppTransportSecurity:
+          NSExceptionDomains:
+            100.64.0.0/10: { NSExceptionAllowsInsecureHTTPLoads: true }
+  BTCTerminal:
+    type: application
+    platform: iOS
+    sources: [Shared, Terminal, Board, { path: ci/btc/www, type: folder, buildPhase: resources }]
+    dependencies: [{ target: Widgets }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.btcterminal.mine
+        MARKETING_VERSION: "1.3"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Terminal/Info.plist
+      properties:
+        CFBundleDisplayName: BTC Terminal
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: { UIColorName: Ground }
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSFaceIDUsageDescription: Keeps your portfolio to yourself.
+        CFBundleURLTypes: [{ CFBundleURLName: app.btcterminal.mine, CFBundleURLSchemes: [btcterminal] }]
+        NSAppTransportSecurity:
+          NSExceptionDomains:
+            100.64.0.0/10: { NSExceptionAllowsInsecureHTTPLoads: true }
+  # the widgets of BTC Terminal. The home.json here is for the test only, the real one is put in its place at home
+  Widgets:
+    type: app-extension
+    platform: iOS
+    sources: [Shared/Tools.swift, Board, Widgets, { path: ci/btc/home.json, buildPhase: resources }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.btcterminal.mine.widgets
+        MARKETING_VERSION: "1.3"
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: BTC Terminal
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+        NSAppTransportSecurity:
+          NSExceptionDomains:
+            100.64.0.0/10: { NSExceptionAllowsInsecureHTTPLoads: true }
+  # everything at home: light, TV, dishwasher, Pis. The real home.json files are put in at home
+  MyHome:
+    type: application
+    platform: iOS
+    sources: [Shared/Tools.swift, Shared/Renewal.swift, HouseKit, House]
+    dependencies: [{ target: HouseWidgets }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.myhome.mine
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "1.3"
+    info:
+      path: House/Info.plist
+      properties:
+        CFBundleDisplayName: My Home
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: { UIColorName: Ground }
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        CFBundleURLTypes: [{ CFBundleURLName: app.myhome.mine, CFBundleURLSchemes: [myhome] }]
+        NSAppTransportSecurity:
+          NSExceptionDomains:
+            100.64.0.0/10: { NSExceptionAllowsInsecureHTTPLoads: true }
+  HouseWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [Shared/Tools.swift, HouseKit, HouseWidgets, { path: ci/house/home.json, buildPhase: resources }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.myhome.mine.widgets
+        MARKETING_VERSION: "1.3"
+    info:
+      path: HouseWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: My Home
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+        NSAppTransportSecurity:
+          NSExceptionDomains:
+            100.64.0.0/10: { NSExceptionAllowsInsecureHTTPLoads: true }
+  HealthTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests/HealthTests.swift]
+    dependencies: [{ target: MyHealth }]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.myhealth.uitests, GENERATE_INFOPLIST_FILE: YES } }
+  TerminalTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests/TerminalTests.swift]
+    dependencies: [{ target: BTCTerminal }]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.btcterminal.uitests, GENERATE_INFOPLIST_FILE: YES } }
+  HouseTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests/HouseTests.swift]
+    dependencies: [{ target: MyHome }]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.myhome.uitests, GENERATE_INFOPLIST_FILE: YES } }
+schemes:
+  MyHome:
+    build: { targets: { MyHome: all, HouseTests: [test] } }
+    test: { targets: [HouseTests] }
+  BTCTerminal:
+    build: { targets: { BTCTerminal: all, TerminalTests: [test] } }
+    test: { targets: [TerminalTests] }
+  MyHealth:
+    build: { targets: { MyHealth: all, HealthTests: [test] } }
+    test: { targets: [HealthTests] }

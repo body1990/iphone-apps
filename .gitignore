@@ -1,0 +1,9 @@
+out/
+*.xcodeproj
+Health/Info.plist
+Terminal/Info.plist
+__pycache__/
+.DS_Store
+Widgets/Info.plist
+House/Info.plist
+HouseWidgets/Info.plist

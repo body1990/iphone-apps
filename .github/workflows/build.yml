@@ -1,0 +1,70 @@
+name: Build
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+concurrency: { group: build, cancel-in-progress: true }
+permissions: { contents: write }
+jobs:
+  app:
+    # My Home needs Xcode 27 for its full page widgets (iOS 27)
+    runs-on: ${{ contains(github.event.head_commit.message, '[home]') && 'xcode-27' || 'macos-latest' }}
+    timeout-minutes: 20
+    # "[home]" in the message: only My Home, "[btc]": only BTC Terminal. Without them: all three
+    env: { HOUSE: "${{ contains(github.event.head_commit.message, '[home]') }}", BTC: "${{ contains(github.event.head_commit.message, '[btc]') }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Project
+        run: |
+          [ ! -d /Applications/Xcode_27.2.app ] || sudo xcode-select -s /Applications/Xcode_27.2.app
+          mkdir -p out /tmp/shots; { sw_vers; xcodebuild -version; swift --version 2>&1 | head -1; } | tee out/log.txt
+          brew install --quiet xcodegen && xcodegen generate
+      - name: Apps for the iPhone (unsigned)
+        run: |
+          set -o pipefail
+          APPS="MyHealth BTCTerminal MyHome"; [ "$HOUSE" = true ] && APPS=MyHome; [ "$BTC" = true ] && APPS=BTCTerminal
+          for APP in $APPS; do
+            xcodebuild -project Apps.xcodeproj -scheme $APP -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee -a full.txt | grep -E "error:|warning:|BUILD" | sort -u | tee -a out/log.txt
+            rm -rf Payload; mkdir Payload && cp -R dd/Build/Products/Release-iphoneos/$APP.app Payload/
+            # no certificate: only so that the installer on the iPhone sees which rights the app wants
+            if [ $APP = MyHealth ]; then codesign --force --sign - --entitlements Health/Health.entitlements Payload/$APP.app; else codesign --force --sign - Payload/$APP.app/PlugIns/*.appex && codesign --force --sign - Payload/$APP.app; fi
+            zip -qry out/$APP.ipa Payload
+          done
+      - name: Use it on a pretend iPhone
+        if: ${{ !contains(github.event.head_commit.message, '[quick]') }}
+        env: { WIDGETS: "${{ contains(github.event.head_commit.message, '[widgets]') }}", PICTURES: "${{ contains(github.event.head_commit.message, '[pictures]') }}" }
+        run: |
+          set -o pipefail
+          sudo ifconfig lo0 alias 100.66.0.1
+          python3 ci/health/mock.py 100.66.0.1 8200 ci/health/www out/arrived.json > mock.txt 2>&1 &
+          python3 ci/btc/mock.py 100.66.0.1 8201 ci/btc/www > mock-btc.txt 2>&1 &
+          python3 ci/house/mock.py 100.66.0.1 8202 > mock-house.txt 2>&1 &
+          ID=$(xcrun simctl list devices available -j | python3 -c "import sys,json; print([d['udid'] for r,l in sorted(json.load(sys.stdin)['devices'].items()) if 'iOS' in r for d in l if d['name'].startswith('iPhone') and 'Pro' in d['name'] and 'Max' not in d['name']][-1])")
+          xcrun simctl bootstatus "$ID" -b > /dev/null
+          BAD=0; ONLY=""
+          house(){ xcodebuild -project Apps.xcodeproj -scheme MyHome -sdk iphonesimulator -destination "id=$ID" -derivedDataPath ds test 2>&1 | tee -a full.txt | grep -E "error:|RESULT|Test Case|TEST|\*\*" | grep -v builtin | tee -a out/log.txt || BAD=1; }
+          if [ "$HOUSE" = true ]; then house; exit $BAD; fi
+          if [ "$BTC" = true ]; then WIDGETS=skip; for N in 1_everything 2_again 3_key 5_links; do ONLY="$ONLY -only-testing:TerminalTests/TerminalTests/test_$N"; done; fi
+          case "$PICTURES" in true) ONLY="-only-testing:TerminalTests/TerminalTests/test_4_widgets_page"; WIDGETS=skip;; esac
+          # "[widgets]" in the message: only what belongs to the widgets
+          if [ "$WIDGETS" = skip ]; then true; elif [ "$WIDGETS" = true ]; then ONLY="-only-testing:TerminalTests/TerminalTests/test_4_widgets_page -only-testing:TerminalTests/TerminalTests/test_5_links -only-testing:TerminalTests/TerminalTests/test_6_home_screen"; else
+          xcodebuild -project Apps.xcodeproj -scheme MyHealth -sdk iphonesimulator -destination "id=$ID" -derivedDataPath ds test 2>&1 | tee -a full.txt | grep -E "error:|SECONDS|Test Case|TEST|\*\*" | grep -v builtin | tee -a out/log.txt || BAD=1
+          python3 - <<'P' 2>&1 | tee -a out/log.txt || BAD=1
+          import collections, json
+          a = json.load(open('out/arrived.json')); c = collections.Counter()
+          for p in a['parts']: c[p['k']] += len(p['rows'])
+          print('ARRIVED', dict(c), 'runs', len(a['start']), len(a['end']))
+          assert all(c[k] for k in ('sleep', 'hr', 'rhr', 'hrv', 'steps', 'steps.day', 'dist.day', 'vo2', 'weight', 'spo2', 'workout')), 'something did not arrive'
+          w = next(r for p in a['parts'] if p['k'] == 'workout' for r in p['rows']); print('WORKOUT', w); assert len(w) == 11 and w[3] == 52 and w[6] == 3.1 and w[9] == 0, 'workout row'
+          P
+          fi
+          xcodebuild -project Apps.xcodeproj -scheme BTCTerminal -sdk iphonesimulator -destination "id=$ID" -derivedDataPath ds $ONLY test 2>&1 | tee -a full.txt | grep -E "error:|SECONDS|RESULT|Test Case|TEST|\*\*" | grep -v builtin | tee -a out/log.txt || BAD=1
+          [ -n "$ONLY" ] || house
+          exit $BAD
+      - name: Put the result on the branch "build"
+        if: always()
+        run: |
+          echo "commit ${GITHUB_SHA} result ${{ job.status }}" >> out/log.txt
+          tail -n 900 full.txt > out/tail.txt 2>/dev/null || true; cp mock*.txt out/ 2>/dev/null || true
+          mkdir -p out/shots; for f in /tmp/shots/*.png; do [ -e "$f" ] || continue; case "$f" in *board-*) cp "$f" out/shots/;; *) sips -Z 1400 "$f" --out out/shots/ > /dev/null;; esac; done
+          cd out && git init -q -b build && git config user.name build && git config user.email build@users.noreply.github.com && git add -A && git commit -qm "Build of ${GITHUB_SHA::7}"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${{ github.token }}" | base64)" push -qf "https://github.com/${GITHUB_REPOSITORY}" build

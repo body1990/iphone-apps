@@ -1,0 +1,3 @@
+:root{color-scheme:light dark}html{background:#e7eff0;color:#10262b;font:17px system-ui}body{margin:0}main{padding:calc(16px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}#off:not([hidden])+main{padding-top:8px}
+#off{margin:0;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;background:#f5b64c;color:#1d1503}a,button{display:block;margin:10px 0;color:#0a737a;font:inherit;min-height:44px}button,input{padding:10px 16px;border:1px solid;border-radius:12px;background:none}input{color:inherit;font:inherit}.bad{color:#b3261e}.big{font-size:52px;margin:0}
+@media(prefers-color-scheme:dark){html{background:#071519;color:#e8f1f2}a,button{color:#74e3df}.bad{color:#ff8a80}}@media print{button,#off{display:none}}

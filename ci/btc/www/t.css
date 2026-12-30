@@ -1,0 +1,2 @@
+html{background:#07090d;color:#e8edf5;font:16px system-ui}body{margin:0}main{position:fixed;inset:0;overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 16px 92px}
+#bbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;height:60px;background:#300}body.mkchart #bbar{display:none}li.bad{color:#f66}a{color:#f7931a}#tall{height:900px;background:linear-gradient(#111722,#07090d)}
