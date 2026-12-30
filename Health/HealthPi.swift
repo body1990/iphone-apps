@@ -106,6 +106,7 @@ import UIKit
         let (d, a) = try await ask(path, method, body, type, limit: 90)
         if a.statusCode == 200 {
             if !path.hasPrefix("/api/med") { dirty = true }                              // medicines are no part of the numbers
+            if path.hasPrefix("/api/med") || path.hasPrefix("/api/widgets") { Boards.renew() }
             if path == "/api/login" || path == "/api/setup" { Task { await entered() } }
         }
         return Answer(status: a.statusCode, type: a.mimeType ?? "application/json", data: d)
@@ -184,5 +185,5 @@ import UIKit
         default: return false
         }
     }
-    func changed() { dirty = true; shell?.event("mh-new") }
+    func changed() { dirty = true; Boards.renew(); shell?.event("mh-new") }
 }

@@ -2,19 +2,51 @@ import BackgroundTasks
 import HealthKit
 import SwiftUI
 import UserNotifications
+import WidgetKit
 
 @main struct HealthApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @Environment(\.scenePhase) private var phase
 
     var body: some Scene {
-        WindowGroup { ShellView(shell: delegate.shell).ignoresSafeArea() }
+        WindowGroup {
+            #if DEBUG
+            if let k = UserDefaults.standard.string(forKey: "board") { Gallery(names: k) } else { pages }
+            #else
+            pages
+            #endif
+        }
             .onChange(of: phase, initial: true) { _, p in
                 if p == .active { Task { await delegate.pi.front() } }
-                if p == .background { Background.plan() }
+                if p == .background { Background.plan(); Boards.renew() }
             }
     }
+    private var pages: some View { ShellView(shell: delegate.shell).ignoresSafeArea().onOpenURL { delegate.shell.open("#/" + $0.path().trimmingCharacters(in: CharacterSet(charactersIn: "/"))) } }
 }
+
+/// The widgets on the home screen get new numbers.
+@MainActor enum Boards {
+    static func renew() { WidgetCenter.shared.reloadAllTimelines() }
+}
+
+#if DEBUG
+/// All widgets with an invented person, for the pictures of the test: "-board heart,night" and "-light YES"
+private struct Gallery: View {
+    let names: String
+    var body: some View {
+        let light = UserDefaults.standard.bool(forKey: "light"), scheme: ColorScheme = light ? .light : .dark
+        VStack(spacing: 14) {
+            ForEach(names.split(separator: ",").compactMap { VKind(rawValue: String($0)) }, id: \.self) { k in
+                let s = size(k)
+                VBoard(kind: k, got: VGot(feed: .sample(), at: Date())).frame(width: s.width, height: s.height).background { VBack(kind: k, ink: Ink(dark: !light)) }.clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+            }
+        }.frame(maxWidth: .infinity, maxHeight: .infinity).background(light ? Color(white: 0.8) : Color(white: 0.25)).environment(\.colorScheme, scheme).statusBarHidden()
+    }
+    private func size(_ k: VKind) -> CGSize {
+        switch k { case .everything, .lab: CGSize(width: 349, height: 565); case .hologram, .clock, .factory: CGSize(width: 349, height: 365); case .dna, .battery: CGSize(width: 163, height: 163); default: CGSize(width: 349, height: 163) }
+    }
+}
+#endif
 
 @MainActor final class AppDelegate: NSObject, UIApplicationDelegate {
     let pi = HealthPi()

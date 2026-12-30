@@ -68,4 +68,49 @@ import XCTest
         let taken = home.buttons["Taken"].firstMatch
         XCTAssertTrue(taken.waitForExistence(timeout: 10)); taken.tap(); sleep(8); shot("15-taken")
     }
+
+    /// Every widget with an invented person, in dark and light.
+    func test_4_widgets() {
+        for light in ["NO", "YES"] {
+            for (i, names) in ["everything", "lab", "hologram,clock", "factory,pills", "heart,oxygen,night,climb", "dna,battery"].enumerated() {
+                app.terminate(); app.launchArguments = ["-home", "http://100.66.0.1:8200", "-board", names, "-light", light]; app.launch(); sleep(3)
+                shot("2\(i)-widgets-\(light == "YES" ? "light" : "dark")")
+            }
+        }
+    }
+
+    private func ask(_ path: String) -> [String: Any] {
+        var out: [String: Any] = [:]; let done = expectation(description: "answer")
+        URLSession.shared.dataTask(with: URL(string: "http://100.66.0.1:8200" + path)!) { d, _, _ in out = d.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] } ?? [:]; done.fulfill() }.resume()
+        wait(for: [done], timeout: 10); return out
+    }
+
+    /// A real widget on the home screen: it asks for permission, gets its numbers, and ticks a medicine. Every iOS looks different there, so this tells what it saw.
+    func test_5_home_screen() {
+        XCUIDevice.shared.appearance = .dark
+        let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        func say(_ t: String) { print("RESULT home screen:", t) }
+        func key(_ t: String) -> XCUIElement? { board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", t)).allElementsBoundByIndex.last { $0.isHittable } }
+        func press(_ n: String) -> Bool { for q in [board.buttons, board.menuItems, board.staticTexts] { let e = q[n].firstMatch; if e.waitForExistence(timeout: 3), e.isHittable { e.tap(); sleep(1); return true } }; say("not found: \(n)"); return false }
+        app.launchArguments = ["-home", "http://100.66.0.1:8200"]; app.launch(); sleep(4)
+        for (i, kind) in ["Everything", "Pill box"].enumerated() {
+            XCUIDevice.shared.press(.home); sleep(1); XCUIDevice.shared.press(.home); sleep(2); board.swipeLeft(); sleep(1)
+            board.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72)).press(forDuration: 2.2); sleep(1)
+            guard press("Edit"), press("Add Widget") else { shot("30-missing"); return }
+            let box = board.searchFields.firstMatch; guard box.waitForExistence(timeout: 6) else { say("no search field"); shot("30-no-search"); return }
+            box.tap(); box.typeText("My Health"); sleep(3)
+            guard let hit = board.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'My Health' AND elementType != 1")).allElementsBoundByIndex.last(where: { $0.isHittable && $0.frame.minY > 150 }) else { say("not in the gallery"); shot("30-gallery"); return }
+            hit.tap(); sleep(4); var n = 0
+            while !(board.staticTexts[kind].firstMatch.isHittable) && n < 16 { board.swipeLeft(); usleep(700_000); n += 1 }
+            shot("31-gallery-\(i)")
+            guard let add = board.buttons.matching(NSPredicate(format: "label CONTAINS 'Add Widget'")).allElementsBoundByIndex.first(where: { $0.isHittable }) else { say("no Add button"); return }
+            add.tap(); sleep(2); XCUIDevice.shared.press(.home); sleep(7); shot("32-added-\(i)"); say("added \(kind)")
+            if i == 0 {
+                say("asks for permission: \(key("4821") != nil)")
+                _ = ask("/test/allow"); app.activate(); sleep(3); XCUIDevice.shared.press(.home); sleep(9); shot("33-allowed"); say("has its numbers: \(key("Lights out") != nil)")
+                if let e = key("Testamol") { let a = Date(); e.tap(); var n = 0; while (ask("/test/ticked")["n"] as? Int ?? 0) == 0 && n < 20 { usleep(500_000); n += 1 }; say("ticked: \(ask("/test/ticked")["n"] ?? 0) after \(Date().timeIntervalSince(a)) s"); sleep(5); shot("34-ticked"); say("shows it: \(key("Testamol")?.label ?? "nothing")") } else { say("no medicine to tick") }
+            }
+        }
+        if let e = key("Everything") ?? key("Lights out") { e.tap(); sleep(4); say("a tap opens the app: \(app.state == .runningForeground)"); shot("35-opened") }
+    }
 }

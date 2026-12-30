@@ -6,8 +6,8 @@ concurrency: { group: build, cancel-in-progress: true }
 permissions: { contents: write }
 jobs:
   app:
-    # My Home needs Xcode 27 for its full page widgets (iOS 27)
-    runs-on: ${{ contains(github.event.head_commit.message, '[home]') && 'xcode-27' || 'macos-latest' }}
+    # My Home and My Health need Xcode 27 for their full page widgets (iOS 27)
+    runs-on: ${{ (contains(github.event.head_commit.message, '[home]') || contains(github.event.head_commit.message, '[health]')) && 'xcode-27' || 'macos-latest' }}
     timeout-minutes: 90
     # "[home]" in the message: only My Home, "[btc]": only BTC Terminal, "[health]": only My Health. Without them: all three
     env: { HOUSE: "${{ contains(github.event.head_commit.message, '[home]') }}", BTC: "${{ contains(github.event.head_commit.message, '[btc]') }}", HEALTH: "${{ contains(github.event.head_commit.message, '[health]') }}" }
@@ -26,7 +26,8 @@ jobs:
             xcodebuild -project Apps.xcodeproj -scheme $APP -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee -a full.txt | grep -E "error:|warning:|BUILD" | sort -u | tee -a out/log.txt
             rm -rf Payload; mkdir Payload && cp -R dd/Build/Products/Release-iphoneos/$APP.app Payload/
             # no certificate: only so that the installer on the iPhone sees which rights the app wants
-            if [ $APP = MyHealth ]; then codesign --force --sign - --entitlements Health/Health.entitlements Payload/$APP.app; else codesign --force --sign - Payload/$APP.app/PlugIns/*.appex && codesign --force --sign - Payload/$APP.app; fi
+            codesign --force --sign - Payload/$APP.app/PlugIns/*.appex
+            if [ $APP = MyHealth ]; then codesign --force --sign - --entitlements Health/Health.entitlements Payload/$APP.app; else codesign --force --sign - Payload/$APP.app; fi
             zip -qry out/$APP.ipa Payload
           done
       - name: Use it on a pretend iPhone
@@ -44,10 +45,12 @@ jobs:
           house(){ xcodebuild -project Apps.xcodeproj -scheme MyHome -sdk iphonesimulator -destination "id=$ID" -derivedDataPath ds test 2>&1 | tee -a full.txt | grep -E "error:|RESULT|Test Case|TEST|\*\*" | grep -v builtin | tee -a out/log.txt || BAD=1; }
           if [ "$HOUSE" = true ]; then house; exit $BAD; fi
           if [ "$BTC" = true ]; then WIDGETS=skip; for N in 1_everything 2_again 3_key 5_links; do ONLY="$ONLY -only-testing:TerminalTests/TerminalTests/test_$N"; done; fi
-          case "$PICTURES" in true) ONLY="-only-testing:TerminalTests/TerminalTests/test_4_widgets_page"; WIDGETS=skip;; esac
+          case "$HEALTH$PICTURES" in falsetrue) ONLY="-only-testing:TerminalTests/TerminalTests/test_4_widgets_page"; WIDGETS=skip;; esac
+          LOOK=""; [ "$HEALTH$PICTURES" != truetrue ] || LOOK="-only-testing:HealthTests/HealthTests/test_4_widgets"          # "[health] [pictures]": only the pictures of the widgets
           # "[widgets]" in the message: only what belongs to the widgets
           if [ "$WIDGETS" = skip ]; then true; elif [ "$WIDGETS" = true ]; then ONLY="-only-testing:TerminalTests/TerminalTests/test_4_widgets_page -only-testing:TerminalTests/TerminalTests/test_5_links -only-testing:TerminalTests/TerminalTests/test_6_home_screen"; else
-          xcodebuild -project Apps.xcodeproj -scheme MyHealth -sdk iphonesimulator -destination "id=$ID" -derivedDataPath ds test 2>&1 | tee -a full.txt | grep -E "error:|SECONDS|Test Case|TEST|\*\*" | grep -v builtin | tee -a out/log.txt || BAD=1
+          xcodebuild -project Apps.xcodeproj -scheme MyHealth -sdk iphonesimulator -destination "id=$ID" -derivedDataPath ds $LOOK test 2>&1 | tee -a full.txt | grep -E "error:|SECONDS|RESULT|Test Case|TEST|\*\*" | grep -v builtin | tee -a out/log.txt || BAD=1
+          [ -z "$LOOK" ] || exit $BAD
           python3 - <<'P' 2>&1 | tee -a out/log.txt || BAD=1
           import collections, json
           a = json.load(open('out/arrived.json')); c = collections.Counter()

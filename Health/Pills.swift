@@ -90,7 +90,7 @@ import UserNotifications
         case "taken":
             queue.append(Tick(day: day, time: time, at: Int(Date().timeIntervalSince1970)))
             center.removePendingNotificationRequests(withIdentifiers: [nag(day, time), mark + "later." + time])
-            await flush(); pi?.shell?.event("mh-new")
+            await flush(); pi?.shell?.event("mh-new"); Boards.renew()
         case "later":
             center.removePendingNotificationRequests(withIdentifiers: [nag(day, time)])
             try? await center.add(UNNotificationRequest(identifier: mark + "later." + time, content: content(title, body, time, day), trigger: UNTimeIntervalNotificationTrigger(timeInterval: 900, repeats: false)))
