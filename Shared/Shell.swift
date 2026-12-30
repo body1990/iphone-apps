@@ -52,6 +52,7 @@ final class Shell: UIViewController, UITabBarDelegate, WKScriptMessageHandlerWit
         super.viewDidLoad()
         let l = look, ground = UIColor { $0.userInterfaceStyle == .dark ? l.dark : l.light }
         view.backgroundColor = ground
+        if look.style == .unspecified { overrideUserInterfaceStyle = Self.named(UserDefaults.standard.string(forKey: "theme.last") ?? "") }      // the colour of last time, so nothing flashes at the start
         let c = WKWebViewConfiguration()
         c.setURLSchemeHandler(server, forURLScheme: "mh")
         c.allowsInlineMediaPlayback = true
@@ -174,7 +175,8 @@ final class Shell: UIViewController, UITabBarDelegate, WKScriptMessageHandlerWit
         case "theme":
             // a colour chosen in the app also counts for the clock and the bar
             let t = m["theme"] as? String ?? ""
-            style = look.style != .unspecified ? look.style : t == "dark" ? .dark : t == "light" ? .light : .unspecified
+            style = look.style != .unspecified ? look.style : Self.named(t)
+            if look.style == .unspecified { UserDefaults.standard.set(t, forKey: "theme.last"); overrideUserInterfaceStyle = style }
             view.window?.overrideUserInterfaceStyle = style; replyHandler(true, nil)
         case "print": printPage(); replyHandler(true, nil)
         case "face": Task { replyHandler(await setFace(m["on"] as? Bool ?? false), nil) }
@@ -183,6 +185,7 @@ final class Shell: UIViewController, UITabBarDelegate, WKScriptMessageHandlerWit
     }
 
     private var style = UIUserInterfaceStyle.unspecified
+    private static func named(_ t: String) -> UIUserInterfaceStyle { t == "dark" ? .dark : t == "light" ? .light : .unspecified }
     /// Some pages use the whole screen, and the keyboard needs the place too.
     private var barOn = true { didSet { if barOn != oldValue { bar.isHidden = !barOn || typing; view.setNeedsLayout() } } }
     private var typing = false { didSet { bar.isHidden = !barOn || typing } }

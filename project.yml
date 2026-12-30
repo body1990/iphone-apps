@@ -15,7 +15,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.myhealth.test
-        MARKETING_VERSION: "1.1"
+        MARKETING_VERSION: "1.2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_ENTITLEMENTS: Health/Health.entitlements
     info:
@@ -31,7 +31,7 @@ targets:
         NSHealthShareUsageDescription: Shows and explains your values. They go only to your own Pi at home.
         NSHealthUpdateUsageDescription: Only used for tests. The app never writes into Apple Health.
         NSFaceIDUsageDescription: Keeps your health data to yourself.
-        NSCameraUsageDescription: Takes a photo of a blood test, so your Pi can read it.
+        NSCameraUsageDescription: Takes a photo of a blood test or a pack of medicine, so your Pi can read it.
         NSAppTransportSecurity:
           NSExceptionDomains:
             100.64.0.0/10: { NSExceptionAllowsInsecureHTTPLoads: true }

@@ -86,7 +86,7 @@ import UIKit
         }
     }
 
-    private func forget() { Shelf.clear(); tag = nil; UserDefaults.standard.removeObject(forKey: "all.tag") }
+    private func forget() { Shelf.clear(); Pills.clear(); tag = nil; UserDefaults.standard.removeObject(forKey: "all.tag") }
 
     // MARK: what the pages ask for
 
@@ -94,7 +94,7 @@ import UIKit
         if method == "GET" {
             if path == "/api/me", token != nil, Shelf.date("all") != nil { return .json(["setup": false, "in": true, "wait": 0]) }       // the page opens with what is here, the Pi is asked right after
             if path == "/api/all?mode=real" { return try await all() }
-            if path.hasPrefix("/api/day?") || path == "/api/sync" || path.hasPrefix("/api/all") {
+            if path.hasPrefix("/api/day?") || path.hasPrefix("/api/med") || path == "/api/sync" || path.hasPrefix("/api/all") {
                 do {
                     let a = try await plain(path)
                     if a.status == 200 { Shelf.put(path, a.data) }
@@ -105,7 +105,7 @@ import UIKit
         }
         let (d, a) = try await ask(path, method, body, type, limit: 90)
         if a.statusCode == 200 {
-            dirty = true
+            if !path.hasPrefix("/api/med") { dirty = true }                              // medicines are no part of the numbers
             if path == "/api/login" || path == "/api/setup" { Task { await entered() } }
         }
         return Answer(status: a.statusCode, type: a.mimeType ?? "application/json", data: d)
@@ -157,7 +157,7 @@ import UIKit
     /// The app has come to the front.
     func front() async {
         guard signedIn else { return }
-        check(); await newPages()
+        check(); await Notes.look(); await Pills.renew(); await newPages()
         if sync.last.map({ Date().timeIntervalSince($0) > 300 }) ?? true || sync.left > 0 { await sync.run(ask: true) }
     }
 
@@ -166,7 +166,7 @@ import UIKit
     // MARK: what the pages know and want
 
     var state: [String: Any] {
-        var s: [String: Any] = ["running": sync.running, "done": sync.done, "total": sync.total, "n": sync.count, "big": sync.big, "bg": Background.word, "notes": Notes.on, "face": Shell.face]
+        var s: [String: Any] = ["running": sync.running, "done": sync.done, "total": sync.total, "n": sync.count, "big": sync.big, "bg": Background.word, "notes": Notes.on, "pills": Pills.count, "face": Shell.face]
         if let d = sync.doing { s["doing"] = d }
         if let e = sync.error { s["error"] = e }
         if let u = Signature.until { s["until"] = u.timeIntervalSince1970 }
@@ -178,6 +178,9 @@ import UIKit
         switch what {
         case "sync": Task { await sync.run(ask: true, again: m["again"] as? Bool ?? false) }; return true
         case "notes": let ok = await Notes.allow(); shell?.push(); return ok
+        case "pills":                                                                       // something was changed on the page, or the reminders are wanted
+            let ok = m["on"] as? Bool == true ? await Notes.allow() : Notes.on
+            await Pills.renew(); shell?.push(); return ok
         default: return false
         }
     }

@@ -9,8 +9,8 @@ jobs:
     # My Home needs Xcode 27 for its full page widgets (iOS 27)
     runs-on: ${{ contains(github.event.head_commit.message, '[home]') && 'xcode-27' || 'macos-latest' }}
     timeout-minutes: 90
-    # "[home]" in the message: only My Home, "[btc]": only BTC Terminal. Without them: all three
-    env: { HOUSE: "${{ contains(github.event.head_commit.message, '[home]') }}", BTC: "${{ contains(github.event.head_commit.message, '[btc]') }}" }
+    # "[home]" in the message: only My Home, "[btc]": only BTC Terminal, "[health]": only My Health. Without them: all three
+    env: { HOUSE: "${{ contains(github.event.head_commit.message, '[home]') }}", BTC: "${{ contains(github.event.head_commit.message, '[btc]') }}", HEALTH: "${{ contains(github.event.head_commit.message, '[health]') }}" }
     steps:
       - uses: actions/checkout@v4
       - name: Project
@@ -21,7 +21,7 @@ jobs:
       - name: Apps for the iPhone (unsigned)
         run: |
           set -o pipefail
-          APPS="MyHealth BTCTerminal MyHome"; [ "$HOUSE" = true ] && APPS=MyHome; [ "$BTC" = true ] && APPS=BTCTerminal
+          APPS="MyHealth BTCTerminal MyHome"; [ "$HOUSE" = true ] && APPS=MyHome; [ "$BTC" = true ] && APPS=BTCTerminal; [ "$HEALTH" = true ] && APPS=MyHealth
           for APP in $APPS; do
             xcodebuild -project Apps.xcodeproj -scheme $APP -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee -a full.txt | grep -E "error:|warning:|BUILD" | sort -u | tee -a out/log.txt
             rm -rf Payload; mkdir Payload && cp -R dd/Build/Products/Release-iphoneos/$APP.app Payload/
@@ -55,8 +55,10 @@ jobs:
           print('ARRIVED', dict(c), 'runs', len(a['start']), len(a['end']))
           assert all(c[k] for k in ('sleep', 'hr', 'rhr', 'hrv', 'steps', 'steps.day', 'dist.day', 'vo2', 'weight', 'spo2', 'workout')), 'something did not arrive'
           w = next(r for p in a['parts'] if p['k'] == 'workout' for r in p['rows']); print('WORKOUT', w); assert len(w) == 11 and w[3] == 52 and w[6] == 3.1 and w[9] == 0, 'workout row'
+          print('TICKED', a['takes']); assert a['takes'] and a['takes'][0]['state'] == 'taken', 'the button in the message did not reach the Pi'
           P
           fi
+          [ "$HEALTH" != true ] || exit $BAD
           xcodebuild -project Apps.xcodeproj -scheme BTCTerminal -sdk iphonesimulator -destination "id=$ID" -derivedDataPath ds $ONLY test 2>&1 | tee -a full.txt | grep -E "error:|SECONDS|RESULT|Test Case|TEST|\*\*" | grep -v builtin | tee -a out/log.txt || BAD=1
           [ -n "$ONLY" ] || house
           exit $BAD

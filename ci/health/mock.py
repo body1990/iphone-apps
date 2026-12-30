@@ -6,7 +6,8 @@ from urllib.parse import parse_qs, urlsplit
 host, port, www, out = sys.argv[1], int(sys.argv[2]), pathlib.Path(sys.argv[3]), pathlib.Path(sys.argv[4])
 ALL = {'score': 87, 'rest': 60, 'sleep': 7.4, 'steps': 8000, 'version': 1}
 TOKEN = 'test-token-0123456789-abcdefghij'; H = hashlib.sha256(TOKEN.encode()).hexdigest(); D = hashlib.sha256(H.encode()).hexdigest()
-LOG, GOT = [], {'start': [], 'end': [], 'parts': []}
+LOG, GOT = [], {'start': [], 'end': [], 'parts': [], 'takes': []}
+DUE = []                    # the pretend medicine is due about two minutes after the app has asked for the first time
 DAY = 86400
 
 
@@ -36,6 +37,11 @@ class S(BaseHTTPRequestHandler):
         if u.path == '/api/app/pages':
             f = {p.name: p.read_bytes() for p in sorted(www.iterdir())}; t = hashlib.sha256(b''.join(f.values())).hexdigest()[:20]
             return self.out(200, {'tag': t} if q.get('have') == t else {'tag': t, 'files': {n: base64.b64encode(b).decode() for n, b in f.items()}})
+        if u.path == '/api/med/plan':
+            if not GOT.get('asked'): GOT['asked'] = q.get('d')
+            if time.time() > (DUE[1] if DUE else 0): DUE[:] = [time.localtime(time.time() + 150), time.time() + 150]          # a new one when the last has rung
+            t = time.strftime('%H:%M', DUE[0]) if DUE else '08:00'; d = time.strftime('%Y-%m-%d')
+            return self.out(200, {'slots': [{'time': t, 'days': [], 'dates': [], 'title': 'Your medicine', 'body': 'Testamol 5 mg (1 tablet)'}, {'time': '03:00', 'days': [1, 7], 'dates': [], 'title': 'Your medicine', 'body': 'Weekly'}], 'open': [f'{d} {t}'], 'done': [], 'nag': 30})
         if u.path == '/api/sync': return self.out(200, {'synced': time.time(), 'version': 1})
         self.out(404, {'error': 'Not found'})
     def do_POST(self):
@@ -47,6 +53,7 @@ class S(BaseHTTPRequestHandler):
         if self.path == '/api/app/start': GOT['start'].append(b); return self.out(200, {'run': 'r1', 'jobs': jobs(b.get('light'))})
         if self.path == '/api/app/data': GOT['parts'] += b['parts']; return self.out(200, {'ok': 1, 'n': 1, 'left': 0})
         if self.path == '/api/app/end': GOT['end'].append(b); return self.out(200, {'ok': 1, 'n': 1, 'left': 0, 'msg': ''})
+        if self.path == '/api/med/take': GOT['takes'].append(b)
         self.out(200, {'ok': 1, 'version': 1})
 
 

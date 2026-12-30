@@ -20,18 +20,18 @@ import UserNotifications
     let pi = HealthPi()
     lazy var shell: Shell = {
         let s = Shell(look: Look(
-            tabs: [Tab(title: "Overview", symbol: "house.fill", hash: "#/", pages: [""]), Tab(title: "Heart", symbol: "heart.fill", hash: "#/heart", pages: ["heart"]), Tab(title: "Sleep", symbol: "moon.fill", hash: "#/sleep", pages: ["sleep"]),
-                   Tab(title: "Activity", symbol: "figure.walk", hash: "#/activity", pages: ["activity"]), Tab(title: "More", symbol: "ellipsis", hash: "#/more", pages: ["more", "age", "body", "labs", "trends", "report", "sync", "me"])],
-            light: UIColor(red: 0.906, green: 0.937, blue: 0.941, alpha: 1), dark: UIColor(red: 0.027, green: 0.082, blue: 0.098, alpha: 1),
+            tabs: [],                                          // the pages bring their own bar
+            light: UIColor(red: 0.933, green: 0.953, blue: 0.957, alpha: 1), dark: UIColor(red: 0.024, green: 0.051, blue: 0.071, alpha: 1),
             accent: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.455, green: 0.89, blue: 0.875, alpha: 1) : UIColor(red: 0.039, green: 0.451, blue: 0.478, alpha: 1) },
-            policy: "default-src 'none'; script-src mh:; style-src mh: 'unsafe-inline'; img-src mh: data: blob:; font-src mh:; connect-src mh:; manifest-src mh:; base-uri 'none'; form-action 'none'"), backend: pi)
+            policy: "default-src 'none'; script-src mh:; style-src mh: 'unsafe-inline'; img-src mh: data: blob:; font-src mh:; connect-src mh:; manifest-src mh:; base-uri 'none'; form-action 'none'", bar: false), backend: pi)
         pi.shell = s
         return s
     }()
 
     func application(_ a: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         UNUserNotificationCenter.current().delegate = Notes.shared
-        Background.start(pi)
+        _ = shell                                              // a tap on a message may come before the first picture
+        Pills.start(pi); Background.start(pi)
         Task { await Notes.look() }
         return true
     }
@@ -47,7 +47,7 @@ import UserNotifications
         BGTaskScheduler.shared.register(forTaskWithIdentifier: id, using: .main) { task in
             MainActor.assumeIsolated {
                 plan()
-                let work = Task { await pi.sync.run(light: true); task.setTaskCompleted(success: pi.sync.error == nil) }
+                let work = Task { await Pills.renew(); await pi.sync.run(light: true); task.setTaskCompleted(success: pi.sync.error == nil) }
                 task.expirationHandler = { work.cancel() }
             }
         }
@@ -91,5 +91,10 @@ import UserNotifications
         let c = UNMutableNotificationContent(); c.title = "My Health"; c.body = text
         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "sync", content: c, trigger: nil))
     }
-    nonisolated func userNotificationCenter(_ c: UNUserNotificationCenter, willPresent n: UNNotification) async -> UNNotificationPresentationOptions { [.banner] }
+    nonisolated func userNotificationCenter(_ c: UNUserNotificationCenter, willPresent n: UNNotification) async -> UNNotificationPresentationOptions { n.request.content.categoryIdentifier == Pills.kind ? [.banner, .list, .sound] : [.banner] }
+    nonisolated func userNotificationCenter(_ c: UNUserNotificationCenter, didReceive r: UNNotificationResponse, withCompletionHandler done: @escaping () -> Void) {
+        let q = r.notification.request.content, what = r.actionIdentifier, time = q.userInfo["time"] as? String ?? "", day = q.userInfo["day"] as? String ?? Pills.day(r.notification.date), title = q.title, body = q.body
+        guard q.categoryIdentifier == Pills.kind, !time.isEmpty else { return done() }
+        Task { @MainActor in await Pills.answer(what, day, time, title, body); done() }
+    }
 }
