@@ -94,7 +94,7 @@ struct VBoard: View {
             if !u.isEmpty { Text(u).font(.system(size: max(10.5, size * 0.44), weight: .semibold)).foregroundStyle(ink.ink2.c) }
         }.lineLimit(1).minimumScaleFactor(0.55).monospacedDigit()
     }
-    private func small(_ t: String, _ size: CGFloat = 12.5) -> some View { Text(LocalizedStringKey(t)).font(.system(size: size, weight: .medium)).foregroundStyle(ink.ink2.c).lineLimit(2).minimumScaleFactor(0.75) }
+    private func small(_ t: String, _ size: CGFloat = 12.5, _ lines: Int = 2) -> some View { Text(LocalizedStringKey(t)).font(.system(size: size, weight: .medium)).foregroundStyle(ink.ink2.c).lineLimit(lines).minimumScaleFactor(0.75) }
     private func bar(_ x: Double, _ c: RGB, _ h: CGFloat = 9) -> some View {
         GeometryReader { g in ZStack(alignment: .leading) { Capsule().fill(ink.card3.c); Capsule().fill(c.c).frame(width: max(h, g.size.width * min(1, max(0, x)))) } }.frame(height: h)
     }
@@ -245,7 +245,7 @@ struct VBoard: View {
     // MARK: whole pages (iOS 27)
 
     private func cell(_ l: String, _ v: String, _ s: String) -> some View {
-        VStack(alignment: .leading, spacing: 1) { small(l, 11).lineLimit(1).minimumScaleFactor(0.7); num(v, "", 17); small(s, 10.5).lineLimit(1).minimumScaleFactor(0.7) }.padding(9).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).background(ink.card2.a(0.8), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        VStack(alignment: .leading, spacing: 1) { small(l, 11, 1); num(v, "", 17); small(s, 10.5, 1) }.padding(9).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).background(ink.card2.a(0.8), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
     private func lab(_ f: VFeed) -> some View {
         let next = f.today(now) ? f.meds.first { $0.state.isEmpty } : nil
