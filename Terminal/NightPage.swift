@@ -4,6 +4,7 @@ import SwiftUI
 struct NightPage: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var phase
     @State private var state = Ringer.state
     @State private var said = ""
     @State private var no: String?
@@ -51,7 +52,7 @@ struct NightPage: View {
             }
             .background(Hue.ground).navigationTitle("Night Watch").toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
-        .tint(Hue.orange).foregroundStyle(Hue.ink).preferredColorScheme(.dark).task { night = await WidgetPi.get("/api/night", NightState.self) }
+        .tint(Hue.orange).foregroundStyle(Hue.ink).preferredColorScheme(.dark).onChange(of: phase) { _, p in if p == .active { state = Ringer.state; Task { night = await WidgetPi.get("/api/night", NightState.self) ?? night } } }.task { night = await WidgetPi.get("/api/night", NightState.self) }
     }
 
     private var heard: Int? { if let t = night?.test, let h = t.heard, h > 0 { return max(1, Int(h - t.t)) }; return nil }

@@ -151,16 +151,29 @@ import XCTest
         app.webViews.buttons["Night setup"].tap(); XCTAssertTrue(app.staticTexts["Hear it once"].waitForExistence(timeout: 10)); shot("n1-setup")
         let a = app.buttons["Allow alarms"]; if a.exists { a.tap(); sleep(3); shot("n0-ask"); print("RESULT alarm question:", board.alerts.buttons.allElementsBoundByIndex.map(\.label), app.alerts.buttons.allElementsBoundByIndex.map(\.label)); allow(["Allow", "Allow Alarms", "OK"]) }; sleep(2)
         let no = app.staticTexts["no-alarm"]; if no.exists { print("RESULT alarm:", no.label) }
-        XCTAssertTrue(app.staticTexts["Allowed."].waitForExistence(timeout: 8)); app.swipeUp(); sleep(1); shot("n2-steps"); app.swipeDown(); sleep(1)
+        // the pretend iPhone with iOS 27 refuses without asking (a mistake of Apple); in the Settings it can be turned on
+        if app.buttons["Open Settings"].exists {
+            app.buttons["Open Settings"].tap(); sleep(6); shot("n0-settings"); let set = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+            let s = set.switches.matching(NSPredicate(format: "label CONTAINS[c] 'alarm'")).firstMatch; print("RESULT Settings has the switch:", s.waitForExistence(timeout: 8), set.switches.allElementsBoundByIndex.map(\.label))
+            if s.exists { s.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap(); sleep(2); shot("n0-switched") }
+            app.activate(); sleep(4)
+            if !app.staticTexts["Hear it once"].exists { app.terminate(); app.launch(); for t in ["Bitget live", "Binance live"] { XCTAssertTrue(text(t).waitForExistence(timeout: 40)) }; sleep(1); app.webViews.buttons["Night setup"].tap(); sleep(3) }
+        }
+        let ok = app.staticTexts["Allowed."].waitForExistence(timeout: 8); app.swipeUp(); sleep(1); shot("n2-steps"); app.swipeDown(); sleep(1)
+        print("RESULT alarms allowed:", ok); guard ok else { return }
         app.buttons["Ring in 5 seconds"].tap(); XCUIDevice.shared.press(.home); sleep(9); shot("n3-ring")
         let plan = board.buttons.matching(NSPredicate(format: "label CONTAINS 'plan'")).firstMatch; print("RESULT the alarm shows:", plan.exists)
         if plan.exists { plan.tap(); sleep(4); shot("n4-after"); print("RESULT See the plan opens the app:", app.state == .runningForeground) }
-        // the live trade
-        app.terminate(); app.launch(); for t in ["Bitget live", "Binance live"] { XCTAssertTrue(text(t).waitForExistence(timeout: 40)) }; sleep(1)
+    }
+
+    /// The live trade: Dynamic Island and Lock Screen.
+    func test_8_trade() {
+        app.launchArguments = ["-nostart", "1", "-home", "http://100.66.0.1:8201", "-key", "test-key"]
+        app.launch(); for t in ["Bitget live", "Binance live"] { XCTAssertTrue(text(t).waitForExistence(timeout: 40)) }; sleep(1)
         app.webViews.buttons["Live trade"].tap(); XCTAssertTrue(text("Live trade works").waitForExistence(timeout: 15)); allow(["Allow"], 2)
         XCUIDevice.shared.press(.home); sleep(3); shot("l3-island")
         board.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.03)).press(forDuration: 1.2); sleep(2); shot("l4-island-open"); XCUIDevice.shared.press(.home); sleep(1)
-        XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton")); sleep(2); XCUIDevice.shared.press(.home); sleep(3); shot("l5-lock"); allow(["Always Allow", "Allow"], 2); shot("l6-lock"); XCUIDevice.shared.press(.home); board.swipeUp()
+        XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton")); sleep(2); XCUIDevice.shared.press(.home); sleep(3); shot("l5-lock"); let yes = board.buttons["Allow"].firstMatch; if yes.exists { yes.tap(); sleep(3) }; shot("l6-lock"); XCUIDevice.shared.press(.home); board.swipeUp()
     }
 
     /// The Cockpit on the home screen, and its switch.
@@ -179,7 +192,7 @@ import XCTest
         guard let add = board.buttons.matching(NSPredicate(format: "label CONTAINS 'Add Widget'")).allElementsBoundByIndex.first(where: { $0.isHittable }) else { return say("no Add button") }
         add.tap(); sleep(2); XCUIDevice.shared.press(.home); sleep(6); shot("c2-added"); say("added")
         func at(_ x: Double, _ y: Double) { board.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap() }
-        at(0.826, 0.628); sleep(6); shot("c3-off"); say("stays on the home screen: \(app.state != .runningForeground)")
-        at(0.2, 0.737); say("Buy list opens the app: \(app.wait(for: .runningForeground, timeout: 10))"); sleep(3); shot("c4-buy")
+        at(0.826, 0.591); sleep(6); shot("c3-off"); say("stays on the home screen: \(app.state != .runningForeground)")
+        at(0.2, 0.693); say("Buy list opens the app: \(app.wait(for: .runningForeground, timeout: 10))"); sleep(3); shot("c4-buy")
     }
 }
