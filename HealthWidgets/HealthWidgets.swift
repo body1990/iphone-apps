@@ -51,7 +51,10 @@ struct VFace: View {
     @Environment(\.widgetRenderingMode) private var mode
     private var dark: Bool { switch m.got.feed?.look { case "dark": true; case "light": false; default: scheme == .dark || VDay.night(m.date) } }
     var body: some View {
-        VBoard(kind: kind, got: m.got, now: m.date, press: { p, face in AnyView(Toggle(isOn: p.done, intent: TickIntent(p, m.got.feed?.day ?? "", kind.rawValue)) { EmptyView() }.toggleStyle(TickStyle(face: face)).disabled(p.done)) }, flat: mode != .fullColor)
+        VBoard(kind: kind, got: m.got, now: m.date, press: { p, face in AnyView(Toggle(isOn: p.done, intent: TickIntent(p, m.got.feed?.day ?? "", kind.rawValue)) { EmptyView() }.toggleStyle(TickStyle(done: p.done, face: face))) }, flat: mode != .fullColor)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // iOS lays a grey sheen over the ground below, and boxes fade into it. So the same ground is drawn once more, as a part of the picture.
+            .background { if mode == .fullColor { VBack(kind: kind, ink: Ink(dark: dark)) } }
             .environment(\.colorScheme, dark ? .dark : .light)
             .privacySensitive()
             .contentTransition(.identity).transaction { $0.animation = nil }                  // a tick is there at once, without a fade
@@ -61,8 +64,9 @@ struct VFace: View {
 }
 /// iOS keeps both faces of a switch and shows the other one at the tap, long before the Pi has answered. If the tick did not arrive, the next picture takes it back.
 struct TickStyle: ToggleStyle {
-    let face: (Bool) -> AnyView
-    func makeBody(configuration: Configuration) -> some View { face(configuration.isOn).transition(.identity).contentTransition(.identity) }
+    /// Already taken: it stays green, also after one more tap. (Switched off instead, iOS shows it pale.)
+    let done: Bool, face: (Bool) -> AnyView
+    func makeBody(configuration: Configuration) -> some View { face(configuration.isOn || done).transition(.identity).contentTransition(.identity) }
 }
 private func face(_ k: VKind, _ f: [WidgetFamily]) -> some WidgetConfiguration {
     StaticConfiguration(kind: "health." + k.rawValue, provider: VProvider(kind: k)) { VFace(m: $0, kind: k) }.configurationDisplayName(k.title).description(k.say).supportedFamilies(f).contentMarginsDisabled()
@@ -90,9 +94,11 @@ struct TickIntent: AppIntent {
     @Parameter(title: "Day") var day: String
     @Parameter(title: "Time") var time: String
     @Parameter(title: "Widget") var from: String
+    @Parameter(title: "Taken") var done: Bool
     init() {}
-    init(_ p: VPill, _ d: String, _ k: String) { med = p.med; day = d; time = p.time; from = k }
+    init(_ p: VPill, _ d: String, _ k: String) { med = p.med; day = d; time = p.time; from = k; done = p.done }
     func perform() async throws -> some IntentResult {
+        if done { return .result() }
         UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "ticked")
         // ticked: then the second reminder of the app is not needed any more
         if await VHome.shared.taken(med, day, time) { UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["pill.nag.\(day).\(time)", "pill.later.\(time)"]) }

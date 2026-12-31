@@ -36,8 +36,10 @@ import XCTest
         app.launchArguments = ["-home", "http://100.66.0.1:8200", "-seed", "YES"]
         app.launch()
         let pin = app.webViews.secureTextFields.firstMatch
-        XCTAssertTrue(pin.waitForExistence(timeout: 40)); shot("1-pin")
-        pin.tap(); pin.typeText("4711"); app.webViews.buttons["Open"].tap()
+        XCTAssertTrue(pin.waitForExistence(timeout: 40)); sleep(2); shot("1-pin")
+        // a slow machine knows the field before the page is drawn: then the first tap does nothing
+        for _ in 0..<5 { pin.tap(); if app.keyboards.firstMatch.waitForExistence(timeout: 4) { break } }
+        pin.typeText("4711"); app.webViews.buttons["Open"].tap()
         allow()
         XCTAssertTrue(app.webViews.staticTexts["health score"].waitForExistence(timeout: 60)); sleep(3); shot("2-overview")
         for (i, t) in ["Heart", "Sleep", "Activity", "More"].enumerated() { go(t); sleep(3); shot("\(i + 3)-\(t.lowercased())") }
