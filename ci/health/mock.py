@@ -55,7 +55,7 @@ class S(BaseHTTPRequestHandler):
             return self.out(200, {'tag': t} if q.get('have') == t else {'tag': t, 'files': {n: base64.b64encode(b).decode() for n, b in f.items()}})
         if u.path == '/api/med/plan':
             if not GOT.get('asked'): GOT['asked'] = q.get('d')
-            if time.time() > (DUE[1] if DUE else 0): DUE[:] = [time.localtime(time.time() + 150), time.time() + 150]          # a new one when the last has rung
+            if time.time() > (DUE[1] - 75 if DUE else 0): DUE[:] = [time.localtime(time.time() + 150), time.time() + 150]          # a new one when the last has rung or its minute may have begun
             t = time.strftime('%H:%M', DUE[0]) if DUE else '08:00'; d = time.strftime('%Y-%m-%d')
             return self.out(200, {'slots': [{'time': t, 'days': [], 'dates': [], 'title': 'Your medicine', 'body': 'Testamol 5 mg (1 tablet)'}, {'time': '03:00', 'days': [1, 7], 'dates': [], 'title': 'Your medicine', 'body': 'Weekly'}], 'open': [f'{d} {t}'], 'done': [], 'nag': 30})
         if u.path == '/api/sync': return self.out(200, {'synced': time.time(), 'version': 1})

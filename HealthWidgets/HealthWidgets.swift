@@ -34,10 +34,12 @@ struct VProvider: TimelineProvider {
         Task {
             let got = await VHome.shared.ask(), now = Date(), midnight = Calendar.current.startOfDay(for: now.addingTimeInterval(86400))
             // iOS draws all of them before it shows the first: only what counts on by itself gets more than one
-            let more: [Double] = switch kind { case .heart, .factory: [10, 20, 30, 45, 60, 90, 120]; case .clock, .everything: [15, 30, 60, 120]; default: [60, 180] }
+            // after a tap only the picture of now, or the tick would show seconds later
+            let quick = now.timeIntervalSince1970 - UserDefaults.standard.double(forKey: "ticked") < 20
+            let more: [Double] = if quick { [] } else { switch kind { case .heart, .factory: [10, 20, 30, 45, 60, 90, 120]; case .clock: [15, 30, 60, 120]; case .everything: [30, 90]; default: [60, 180] } }
             var days = more.map { now.addingTimeInterval($0 * 60) }
-            if let l = days.last, l < midnight { days.append(max(midnight, l.addingTimeInterval(60))) }
-            completion(Timeline(entries: ([now] + days).map { VMoment(date: $0, got: got) }, policy: .after(now.addingTimeInterval(got.code != nil ? 5 * 60 : got.trouble != nil ? 10 * 60 : 30 * 60))))
+            let l = days.last ?? now; if l < midnight { days.append(max(midnight, l.addingTimeInterval(60))) }
+            completion(Timeline(entries: ([now] + days).map { VMoment(date: $0, got: got) }, policy: .after(now.addingTimeInterval(got.code != nil ? 5 * 60 : got.trouble != nil || quick ? 10 * 60 : 30 * 60))))
         }
     }
 }
@@ -46,7 +48,7 @@ struct VFace: View {
     let m: VMoment, kind: VKind
     @Environment(\.colorScheme) private var scheme
     var body: some View {
-        VBoard(kind: kind, got: m.got, now: m.date, press: { p, v in AnyView(Button(intent: TickIntent(p, m.got.feed?.day ?? "")) { v }.buttonStyle(.plain)) })
+        VBoard(kind: kind, got: m.got, now: m.date, press: { p, v in AnyView(Button(intent: TickIntent(p, m.got.feed?.day ?? "", kind.rawValue)) { v }.buttonStyle(.plain)) })
             .privacySensitive()
             .widgetURL(URL(string: "myhealth://open/" + (m.got.code != nil ? "widgets" : kind.page)))
             .containerBackground(for: .widget) { VBack(kind: kind, ink: Ink(dark: scheme == .dark)) }
@@ -77,12 +79,15 @@ struct TickIntent: AppIntent {
     @Parameter(title: "Medicine") var med: Int
     @Parameter(title: "Day") var day: String
     @Parameter(title: "Time") var time: String
+    @Parameter(title: "Widget") var from: String
     init() {}
-    init(_ p: VPill, _ d: String) { med = p.med; day = d; time = p.time }
+    init(_ p: VPill, _ d: String, _ k: String) { med = p.med; day = d; time = p.time; from = k }
     func perform() async throws -> some IntentResult {
+        UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "ticked")
         // ticked: then the second reminder of the app is not needed any more
         if await VHome.shared.taken(med, day, time) { UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["pill.nag.\(day).\(time)", "pill.later.\(time)"]) }
-        WidgetCenter.shared.reloadAllTimelines()
+        // the tapped widget is drawn anew by iOS itself, and must not wait in line behind the others
+        for k in VKind.allCases where k.rawValue != from { WidgetCenter.shared.reloadTimelines(ofKind: "health." + k.rawValue) }
         return .result()
     }
 }
