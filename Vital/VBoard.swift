@@ -222,9 +222,11 @@ struct VBoard: View {
         let t = p.time.split(separator: ":").compactMap { Double($0) }
         return p.state.isEmpty && f.today(now) && t.count == 2 && t[0] + t[1] / 60 <= VDay.hour(now) + 2
     }
-    private func pill(_ p: VPill, _ f: VFeed, _ size: CGFloat) -> some View {
+    private func pill(_ p: VPill, _ f: VFeed, _ size: CGFloat) -> AnyView {
         let on = due(p, f)
-        return on ? press?(p) { AnyView(pillFace(p, $0, on, size)) } ?? AnyView(pillFace(p, p.done, on, size)) : AnyView(pillFace(p, p.done, on, size))
+        // the same switch before and after the tick: iOS then only turns it over
+        if on || p.done, let press { return press(p) { AnyView(pillFace(p, $0, on, size)) } }
+        return AnyView(pillFace(p, p.done, on, size))
     }
     private func pillFace(_ p: VPill, _ done: Bool, _ on: Bool, _ size: CGFloat) -> some View {
         VStack(spacing: 3) {

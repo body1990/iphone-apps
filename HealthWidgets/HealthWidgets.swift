@@ -48,7 +48,7 @@ struct VFace: View {
     let m: VMoment, kind: VKind
     @Environment(\.colorScheme) private var scheme
     var body: some View {
-        VBoard(kind: kind, got: m.got, now: m.date, press: { p, face in AnyView(Toggle(isOn: p.done, intent: TickIntent(p, m.got.feed?.day ?? "", kind.rawValue)) { EmptyView() }.toggleStyle(TickStyle(face: face))) })
+        VBoard(kind: kind, got: m.got, now: m.date, press: { p, face in AnyView(Toggle(isOn: p.done, intent: TickIntent(p, m.got.feed?.day ?? "", kind.rawValue)) { EmptyView() }.toggleStyle(TickStyle(face: face)).disabled(p.done)) })
             .privacySensitive()
             .contentTransition(.identity).transaction { $0.animation = nil }                  // a tick is there at once, without a fade
             .widgetURL(URL(string: "myhealth://open/" + (m.got.code != nil ? "widgets" : kind.page)))

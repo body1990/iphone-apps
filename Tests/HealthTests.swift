@@ -107,6 +107,7 @@ import XCTest
             let was = ask("/test/ticked")["n"] as? Int ?? 0, a = Date(); e.tap(); usleep(700_000); shot(picture + "-at-once")
             var n = 0; while (ask("/test/ticked")["n"] as? Int ?? 0) == was && n < 20 { usleep(500_000); n += 1 }
             say("ticked \(name): \(was) -> \(ask("/test/ticked")["n"] ?? 0) after \(Date().timeIntervalSince(a)) s"); sleep(6); shot(picture + "-later")
+            app.activate(); sleep(2); XCUIDevice.shared.press(.home); sleep(4); shot(picture + "-back")
         }
         app.launchArguments = ["-home", "http://100.66.0.1:8200"]; app.launch(); sleep(4)
         for (i, kind) in ["Everything", "Pill box"].enumerated() {
@@ -132,6 +133,6 @@ import XCTest
                 say("new count \(key("2 of 3 taken") == nil ? "NOT " : "")there after \(Int(Date().timeIntervalSince(a))) s"); shot("37-count")
             }
         }
-        if let e = key("Lights out") ?? key("Medicines") { e.tap(); sleep(4); say("a tap opens the app: \(app.state == .runningForeground)"); shot("35-opened") }
+        if let e = key("Lights out") ?? key("Medicines") { e.tap(); say("a tap opens the app: \(app.wait(for: .runningForeground, timeout: 15))"); sleep(3); shot("35-opened") }
     }
 }
