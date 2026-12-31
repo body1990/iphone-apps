@@ -64,7 +64,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.btcterminal.mine
-        MARKETING_VERSION: "1.3"
+        MARKETING_VERSION: "2.0"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     info:
       path: Terminal/Info.plist
@@ -75,7 +75,9 @@ targets:
         UILaunchScreen: { UIColorName: Ground }
         UIUserInterfaceStyle: Dark
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
-        NSFaceIDUsageDescription: Keeps your portfolio to yourself.
+        NSFaceIDUsageDescription: Keeps your portfolio to yourself, and asks before a buy.
+        NSAlarmKitUsageDescription: Rings when the market crashes, also on silent.
+        NSSupportsLiveActivities: true
         CFBundleURLTypes: [{ CFBundleURLName: app.btcterminal.mine, CFBundleURLSchemes: [btcterminal] }]
         NSAppTransportSecurity:
           NSExceptionDomains:
@@ -88,7 +90,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.btcterminal.mine.widgets
-        MARKETING_VERSION: "1.3"
+        MARKETING_VERSION: "2.0"
     info:
       path: Widgets/Info.plist
       properties:

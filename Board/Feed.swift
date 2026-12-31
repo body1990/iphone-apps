@@ -44,7 +44,7 @@ enum WidgetPi {
     /// Public prices only, so they may lie here. The widget needs them while the iPhone is locked.
     private static func file(_ path: String) -> URL { URL.cachesDirectory.appending(path: "w-" + Hash.sha(path)) }
 
-    private static func raw(_ path: String, _ body: Data? = nil) async -> (Data?, WGot.Trouble?) {
+    static func raw(_ path: String, _ body: Data? = nil) async -> (Data?, WGot.Trouble?) {
         guard let home = Home.url, let url = URL(string: path, relativeTo: home) else { return (nil, .address) }
         var r = URLRequest(url: url), safe = home.scheme == "https"
         #if DEBUG
@@ -95,7 +95,7 @@ enum WLink {
     static func page(_ p: String) -> URL { URL(string: "btcterminal://" + p)! }
     /// The place on the pages that such an address means. Only what is known: any website could call it.
     static func place(_ u: URL) -> String? {
-        guard u.scheme == "btcterminal", let p = u.host(), ["home", "mkt", "scan", "path", "score", "news", "pf", "sq", "mg", "ss", "ev", "wb", "tw", "nf", "nl"].contains(p) else { return nil }
+        guard u.scheme == "btcterminal", let p = u.host(), ["home", "mkt", "scan", "path", "score", "news", "pf", "sq", "mg", "ss", "ev", "wb", "tw", "nf", "nl", "night", "film", "talk", "slide", "ask", "tm", "start"].contains(p) else { return nil }
         guard p == "mkt", let k = URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "k" })?.value,
               k.wholeMatch(of: #/(binance|bitget|bybit|yahoo|calc):(spot|perp|):[A-Z0-9^=.\-]{1,30}/#) != nil else { return "#" + p }
         return "#mkt/" + k.webSafe

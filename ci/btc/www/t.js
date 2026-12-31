@@ -2,8 +2,9 @@ const o = document.getElementById('o'), say = (n, ok, more = '') => { const l = 
 const go = t => { document.body.dataset.tab = t; document.getElementById('h').textContent = t; history.replaceState(null, '', '#' + t); document.querySelectorAll('#bbar button').forEach(b => b.classList.toggle('on', b.dataset.go === t)); };
 document.getElementById('bbar').onclick = e => { const t = e.target.closest('[data-go]')?.dataset.go; if (t === 'more') document.getElementById('h').textContent = 'more is open'; else if (t) go(t); };
 document.getElementById('wid').onclick = () => MHApp.call({ do: 'widgets' });
+document.querySelectorAll('[data-do]').forEach(b => { b.onclick = async () => { const ok = await MHApp.call({ do: b.dataset.do, text: 'Nothing to do.', lang: 'en', tap: true }); say(b.textContent, ok === true); }; });
 // a link from a widget: the page says where it was sent
-const sent = () => { const k = location.hash.split('/')[1]; if (k) { go('mkt'); document.getElementById('h').textContent = 'coin ' + decodeURIComponent(k); } };
+const sent = () => { const k = location.hash.split('/')[1]; if (k && location.hash.startsWith('#slide/')) { document.getElementById('h').textContent = 'plan ' + decodeURIComponent(k); return; } if (k) { go('mkt'); document.getElementById('h').textContent = 'coin ' + decodeURIComponent(k); } };
 addEventListener('hashchange', sent); sent();
 document.getElementById('full').onclick = () => document.body.classList.toggle('mkchart');
 document.getElementById('file').onclick = () => { const c = document.createElement('canvas'); c.width = c.height = 40; c.getContext('2d').fillRect(0, 0, 40, 40); c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'chart.png'; a.click(); }); };

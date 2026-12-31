@@ -95,15 +95,27 @@ import WidgetKit
     func refresh() async {}
 
     var state: [String: Any] {
-        var s: [String: Any] = ["app": "btc", "offline": offline, "face": Shell.face, "widgets": true]
+        var s: [String: Any] = ["app": "btc", "offline": offline, "face": Shell.face, "widgets": true, "two": true]
         if let u = Signature.until { s["until"] = u.timeIntervalSince1970 }
         return s
     }
     func message(_ what: String, _ m: [String: Any]) async -> Any {
-        guard what == "widgets" else { return false }
+        switch what {
+        case "say": Voice.say(m["text"] as? String ?? "", m["lang"] as? String ?? "en", tapped: m["tap"] as? Bool ?? false); return true
+        case "buzz": Buzz.go(m["kind"] as? String ?? ""); return true
+        case "owner": return await shell?.owner(m["why"] as? String ?? "Buy") ?? false
+        case "live": if let n = await WidgetPi.get("/api/night/now?v=\(Listener.version)&how=page", NightNow.self) { await LiveTrades.sync(n.live ?? []) }; return true
+        case "start": AppDelegate.me?.start.show(); return true
+        case "night": return sheet(NightPage())
+        case "widgets": break
+        default: return false
+        }
         if m["reload"] as? Bool == true { WidgetCenter.shared.reloadAllTimelines(); return true }      // the lists have changed
+        return sheet(WidgetsPage())
+    }
+    @discardableResult func sheet(_ v: some View) -> Bool {
         guard let shell, shell.presentedViewController == nil else { return false }
-        shell.present(UIHostingController(rootView: WidgetsPage()), animated: true)
+        shell.present(UIHostingController(rootView: v), animated: true)
         return true
     }
 }

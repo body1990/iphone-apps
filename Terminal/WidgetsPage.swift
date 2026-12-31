@@ -5,6 +5,7 @@ import WidgetKit
 struct WidgetsPage: View {
     @Environment(\.dismiss) private var dismiss
     @State private var got: [WKind: WGot] = [:]
+    @State private var now = NowGot()
     @State private var fam: [WKind: WFam] = [:]
     @State private var look = WLook()
     @State private var loaded = false
@@ -23,6 +24,7 @@ struct WidgetsPage: View {
                     how
                     choose("Background", Self.grounds, \.ground); choose("Colours", Self.colours, \.colors); choose("Order in the lists", Self.orders, \.order)
                     if failed { Label("The Pi did not keep this. Is there a connection?", systemImage: "exclamationmark.triangle.fill").font(.footnote).foregroundStyle(orange) }
+                    cockpit
                     ForEach(WKind.allCases) { preview($0) }
                     Text("iOS decides how often a widget gets new prices, usually every 15 minutes or more. The round arrow on a widget asks at once.").font(.footnote).foregroundStyle(.secondary)
                 }
@@ -52,6 +54,15 @@ struct WidgetsPage: View {
         }
     }
 
+    private var cockpit: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack { Text("Cockpit").font(.title3.bold()); Text("NEW").font(.caption2.bold()).foregroundStyle(.black).padding(.horizontal, 7).padding(.vertical, 2).background(orange, in: Capsule()) }
+            Text("Fills a whole page of the home screen, like a control panel. In the gallery swipe to the biggest size.").font(.subheadline).foregroundStyle(.secondary)
+            CockpitBoard(got: now).frame(width: 338, height: 560).background(LinearGradient(colors: [Hue.c(0x0D1521), Hue.c(0x080C13)], startPoint: .top, endPoint: .bottom)).clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(.white.opacity(0.12), lineWidth: 0.5)).allowsHitTesting(false).frame(maxWidth: .infinity).accessibilityIdentifier("board-cockpit")
+        }
+    }
+
     private func preview(_ k: WKind) -> some View {
         let f = fam[k] ?? .medium, size = f == .small ? CGSize(width: 158, height: 158) : f == .medium ? CGSize(width: 338, height: 158) : CGSize(width: 338, height: 354), s = WStyle(look)
         return VStack(alignment: .leading, spacing: 10) {
@@ -69,6 +80,7 @@ struct WidgetsPage: View {
 
     private func load() async {
         async let list = WidgetPi.ask("what=list"), coin = WidgetPi.ask("what=coin&k=" + "binance:spot:BTCUSDT".webSafe), btc = WidgetPi.ask("what=btc"), buys = WidgetPi.ask("what=coins")
+        now = await WidgetPi.now()
         let l = await list
         for k in [WKind.watch, .heat, .range, .race] { got[k] = l }
         if let x = l.feed?.look { look = x }
@@ -111,6 +123,15 @@ struct WidgetsPage: View {
         func some(_ n: Int) -> WGot { var g = have[.heat] ?? WGot(); let r = Array((g.feed?.rows ?? []).prefix(n)); g.feed?.rows = r; return g }
         var calm = have[.buys] ?? WGot(); calm.feed?.buys = []; var crash = have[.btc] ?? WGot(); crash.feed?.crash = "near"; crash.feed?.light = true; crash.feed?.days = nil
         var three = have[.buys] ?? WGot(); if let b = three.feed?.buys?.first, let t = three.feed?.top { three.feed?.buys = [b] + t.prefix(3).map { var x = b; x.s = $0.s; x.k = $0.k; return x } }
+        let n = now
+        func cock(_ g: NowGot, _ flat: Bool = false, _ later: Double = 0) -> some View { CockpitBoard(got: g, now: Date().addingTimeInterval(later), flat: flat).frame(width: 338, height: 560).background(flat ? Color(red: 0.2, green: 0.35, blue: 0.42) : Hue.c(0x0A1019)).clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous)) }
+        var hot = n; hot.feed?.head = NowHead(kind: "crash", t: "Buy 13 coins now.", b: "The whole market fell too far at once.", page: "slide", go: "See the plan"); hot.feed?.night.on = false
+        save("f1", HStack(alignment: .top, spacing: 14) { cock(n); cock(hot); cock(n, true, 9000); cock(NowGot(trouble: .line)) }.padding(14).background(Color.gray))
+        if let t = n.feed?.live?.first {
+            var s = t; s.end = "target"; s.pct = 3.8; s.text = "sold after 7 minutes, fees paid"
+            var deep = t; deep.pct = -9.4; deep.yb = 90; deep.ys = 0; deep.line = [90, 300, 700, 1000, 930]; deep.way = 0; deep.text = "0% of the way to the sell price"
+            save("f2", VStack(spacing: 14) { ForEach(Array([(t, false), (t, true), (deep, false), (s, false)].enumerated()), id: \.offset) { _, x in TradeCard(t: x.0, old: x.1).padding(14).frame(width: 370).background(Hue.c(0x080E18)).clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous)) } }.padding(14).background(Color.gray))
+        }
         save("e1", HStack(alignment: .top, spacing: 14) {
             VStack(spacing: 14) { ForEach([1, 2, 3, 5, 6], id: \.self) { one(.heat, .medium, some($0), WStyle()) } }
             VStack(spacing: 14) { ForEach([3, 10, 17], id: \.self) { one(.heat, .large, some($0), WStyle()) } }

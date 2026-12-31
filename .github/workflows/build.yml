@@ -6,8 +6,8 @@ concurrency: { group: build, cancel-in-progress: true }
 permissions: { contents: write }
 jobs:
   app:
-    # My Home and My Health need Xcode 27 for their full page widgets (iOS 27)
-    runs-on: ${{ (contains(github.event.head_commit.message, '[home]') || contains(github.event.head_commit.message, '[health]')) && 'xcode-27' || 'macos-latest' }}
+    # all three need Xcode 27 for their full page widgets (iOS 27)
+    runs-on: xcode-27
     timeout-minutes: 90
     # "[home]" in the message: only My Home, "[btc]": only BTC Terminal, "[health]": only My Health. Without them: all three
     env: { HOUSE: "${{ contains(github.event.head_commit.message, '[home]') }}", BTC: "${{ contains(github.event.head_commit.message, '[btc]') }}", HEALTH: "${{ contains(github.event.head_commit.message, '[health]') }}" }
@@ -44,7 +44,7 @@ jobs:
           BAD=0; ONLY=""
           house(){ xcodebuild -project Apps.xcodeproj -scheme MyHome -sdk iphonesimulator -destination "id=$ID" -derivedDataPath ds test 2>&1 | tee -a full.txt | grep -E "error:|RESULT|Test Case|TEST|\*\*" | grep -v builtin | tee -a out/log.txt || BAD=1; }
           if [ "$HOUSE" = true ]; then house; exit $BAD; fi
-          if [ "$BTC" = true ]; then WIDGETS=skip; for N in 1_everything 2_again 3_key 5_links; do ONLY="$ONLY -only-testing:TerminalTests/TerminalTests/test_$N"; done; fi
+          if [ "$BTC" = true ]; then WIDGETS=skip; for N in 1_everything 2_again 3_key 4_widgets_page 5_links 7_start 8_night 9_cockpit; do ONLY="$ONLY -only-testing:TerminalTests/TerminalTests/test_$N"; done; fi
           case "$HEALTH$PICTURES" in falsetrue) ONLY="-only-testing:TerminalTests/TerminalTests/test_4_widgets_page"; WIDGETS=skip;; esac
           LOOK=""; [ "$HEALTH$PICTURES" != truetrue ] || LOOK="-only-testing:HealthTests/HealthTests/test_4_widgets"          # "[health] [pictures]": only the pictures of the widgets
           # "[widgets]" in the message: only what belongs to the widgets

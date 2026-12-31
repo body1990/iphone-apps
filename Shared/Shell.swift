@@ -111,6 +111,17 @@ final class Shell: UIViewController, UITabBarDelegate, WKScriptMessageHandlerWit
         if ready { run("if (location.hash === \(hash.quoted)) dispatchEvent(new Event('hashchange')); else location.hash = \(hash.quoted)") } else { reload() }
     }
 
+    /// A screen of the app itself lies over the pages, under the lock.
+    func lay(_ v: UIViewController) {
+        addChild(v); v.view.frame = view.bounds; v.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]; view.insertSubview(v.view, belowSubview: cover); v.didMove(toParent: self)
+    }
+    /// Asks for the face before something that only the owner may do.
+    func owner(_ why: String) async -> Bool {
+        guard !unlocking else { return false }
+        unlocking = true; defer { unlocking = false }
+        return await Self.isOwner(why)
+    }
+
     /// New pages have arrived. They come in when nobody is looking.
     func newPages() { stale = true }
 

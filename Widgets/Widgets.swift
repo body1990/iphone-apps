@@ -3,7 +3,19 @@ import SwiftUI
 import WidgetKit
 
 @main struct TerminalWidgets: WidgetBundle {
-    var body: some Widget { WatchWidget(); HeatWidget(); RangeWidget(); RaceWidget(); CoinWidget(); BitcoinWidget(); BuysWidget() }
+    @WidgetBundleBuilder var body: some Widget {
+        Newest().body
+        WatchWidget(); HeatWidget(); RangeWidget(); RaceWidget(); CoinWidget(); BitcoinWidget(); BuysWidget()
+    }
+}
+/// New in 2.0 (Two.swift)
+struct Newest: WidgetBundle {
+    @WidgetBundleBuilder var body: some Widget {
+        TradeActivity()
+        #if compiler(>=6.4)
+        if #available(iOS 27.0, *) { CockpitWidget() }
+        #endif
+    }
 }
 
 /// What the three kinds of settings have in common.

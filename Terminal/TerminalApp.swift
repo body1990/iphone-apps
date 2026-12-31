@@ -7,7 +7,7 @@ import WidgetKit
     @Environment(\.scenePhase) private var phase
 
     var body: some Scene {
-        WindowGroup { ShellView(shell: delegate.shell).ignoresSafeArea().onOpenURL { if let p = WLink.place($0) { delegate.shell.open(p) } } }
+        WindowGroup { ShellView(shell: delegate.shell).ignoresSafeArea().onOpenURL { if let p = WLink.place($0) { delegate.go(p) } } }
             .onChange(of: phase, initial: true) { _, p in
                 if p == .active { Task { await delegate.front() } }
                 if p == .background { WidgetCenter.shared.reloadAllTimelines() }       // the home screen shows the prices of now
@@ -16,7 +16,8 @@ import WidgetKit
 }
 
 @MainActor final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
-    let pi = TerminalPi()
+    static weak var me: AppDelegate?
+    let pi = TerminalPi(), start = Start()
     lazy var shell: Shell = {
         let tap = { (t: String) in "document.querySelector('#bbar [data-go=\"\(t)\"]')?.click()" }
         let s = Shell(look: Look(
@@ -26,17 +27,23 @@ import WidgetKit
             policy: "default-src 'none'; script-src mh: 'unsafe-inline'; style-src mh: 'unsafe-inline'; img-src mh: data: blob:; font-src mh:; connect-src mh: blob: wss:; manifest-src mh:; base-uri 'none'; form-action 'none'",
             script: Self.script, style: .dark, pulls: false, bar: false), backend: pi)
         pi.shell = s
+        s.loadViewIfNeeded(); s.lay(start.screen)
         return s
     }()
 
     func application(_ a: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        Self.me = self
         UNUserNotificationCenter.current().delegate = self
         pi.warm()
         return true
     }
 
+    /// To a place on the pages, or to the start screen.
+    func go(_ place: String) { if place == "#start" { start.show() } else { start.hide(); shell.open(place) } }
+
     /// The app has come to the front.
     func front() async {
+        start.load(); Task { await Listener.listen("app") }
         await pi.newPages()
         #if DEBUG
         return
