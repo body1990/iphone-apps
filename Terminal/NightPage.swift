@@ -6,6 +6,7 @@ struct NightPage: View {
     @Environment(\.openURL) private var openURL
     @State private var state = Ringer.state
     @State private var said = ""
+    @State private var no: String?
     @State private var night: NightState?
     @State private var testing = false
     @State private var left = 0
@@ -21,7 +22,7 @@ struct NightPage: View {
                         switch state {
                         case .old: Text("This needs iOS 26.1 or newer.").foregroundStyle(Hue.down)
                         case .no: Text("Alarms are off for this app. Settings, Apps, BTC Terminal, Alarms.").foregroundStyle(Hue.soft); key("Open Settings") { if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) } }
-                        case .ask: key("Allow alarms", true) { Task { _ = await Ringer.allow(); state = Ringer.state } }
+                        case .ask: key("Allow alarms", true) { Task { no = await Ringer.allow(); state = Ringer.state } }; if let no { Text(no).font(.system(size: 14)).foregroundStyle(Hue.c(0xFFC27A)).accessibilityIdentifier("no-alarm") }
                         case .yes: Text("Allowed.").foregroundStyle(Hue.mute)
                         }
                     }

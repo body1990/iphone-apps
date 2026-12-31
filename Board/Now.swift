@@ -77,14 +77,13 @@ struct TradeLine: View {
     let line: [Int], yb: Int, ys: Int
     var body: some View {
         Canvas { g, size in
-            func y(_ v: Int) -> CGFloat { 9 + CGFloat(v) / 1000 * (size.height - 18) }
+            func y(_ v: Int) -> CGFloat { 15 + CGFloat(v) / 1000 * (size.height - 24) }          // room for the word "sell" over its line
             func dash(_ v: Int, _ c: Color, _ word: String, _ above: Bool) {
                 var p = Path(); p.move(to: CGPoint(x: 0, y: y(v))); p.addLine(to: CGPoint(x: size.width, y: y(v)))
                 g.stroke(p, with: .color(c), style: StrokeStyle(lineWidth: 1.3, dash: [4, 4]))
                 g.draw(Text(word).font(.system(size: 11, weight: .semibold)).foregroundStyle(c), at: CGPoint(x: 1, y: y(v) + (above ? -8 : 8)), anchor: .leading)
             }
-            let low = y(ys) > 16
-            dash(ys, Hue.up, "sell", low); dash(yb, Hue.c(0xFFB45C), "buy", y(yb) > size.height - 16)
+            dash(ys, Hue.up, "sell", true); dash(yb, Hue.c(0xFFB45C), "buy", y(yb) > size.height - 16)
             guard line.count > 1 else { return }
             var p = Path()
             for (i, v) in line.enumerated() { let q = CGPoint(x: (size.width - 8) * CGFloat(i) / CGFloat(line.count - 1), y: y(v)); i == 0 ? p.move(to: q) : p.addLine(to: q) }
@@ -116,7 +115,7 @@ struct TradeCard: View {
                     Spacer(minLength: 6)
                     Text(WText.change(t.pct, 1)).font(.system(size: 26, weight: .bold)).foregroundStyle(Hue.tone(t.pct)).monospacedDigit()
                 }
-                TradeLine(line: t.line, yb: t.yb, ys: t.ys).frame(minHeight: 40, maxHeight: 62)
+                TradeLine(line: t.line, yb: t.yb, ys: t.ys).frame(minHeight: 44, maxHeight: 66)
                 WayBar(way: t.way)
                 HStack { Text(t.text); Spacer(minLength: 4); Text(WText.price(t.sell)).monospacedDigit() }.font(.system(size: 13)).foregroundStyle(Hue.soft)
             }

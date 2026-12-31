@@ -25,7 +25,7 @@ struct CockpitBoard: View {
                     Link(destination: WLink.page("start")) {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(title(f.head)).font(.system(size: 26, weight: .bold)).foregroundStyle(flat ? .white : f.head.kind == "smoke" ? Hue.down : f.head.kind == "quiet" ? Hue.ink : Hue.c(0xFFB45C)).lineLimit(2).minimumScaleFactor(0.75)
-                            Text(under(f.head)).font(.system(size: 14)).foregroundStyle(Hue.mute).lineLimit(2).minimumScaleFactor(0.85)
+                            Text(under(f.head)).font(.system(size: 14)).foregroundStyle(flat ? .white.opacity(0.75) : Hue.mute).lineLimit(2).minimumScaleFactor(0.85)
                         }
                         .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
                     }
@@ -61,7 +61,7 @@ struct CockpitBoard: View {
                 }
                 Spacer(minLength: 8)
                 HStack {
-                    Link(destination: WLink.page("night")) { VStack(alignment: .leading, spacing: 2) { Text("Night alarm").font(.system(size: 16, weight: .semibold)).foregroundStyle(Hue.ink); Text(f.night.on ? "odds of a ring tonight: \(f.night.odds)" : "off, the iPhone stays quiet").font(.system(size: 13)).foregroundStyle(Hue.mute).lineLimit(1).minimumScaleFactor(0.8) } }
+                    Link(destination: WLink.page("night")) { VStack(alignment: .leading, spacing: 2) { Text("Night alarm").font(.system(size: 16, weight: .semibold)).foregroundStyle(Hue.ink); Text(f.night.on ? "odds of a ring tonight: \(f.night.odds)" : "off, the iPhone stays quiet").font(.system(size: 13)).foregroundStyle(flat ? .white.opacity(0.75) : Hue.mute).lineLimit(1).minimumScaleFactor(0.8) } }
                     Spacer(minLength: 8)
                     taps.night(f.night.on)
                 }

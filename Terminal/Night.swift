@@ -17,10 +17,10 @@ enum Ringer {
         guard #available(iOS 26.1, *) else { return .old }
         switch AlarmManager.shared.authorizationState { case .authorized: return .yes; case .denied: return .no; default: return .ask }
     }
-    static func allow() async -> Bool {
-        guard #available(iOS 26.1, *) else { return false }
-        if state == .ask { _ = try? await AlarmManager.shared.requestAuthorization() }
-        return state == .yes
+    /// Asks once. -> what went wrong, in words
+    static func allow() async -> String? {
+        guard #available(iOS 26.1, *) else { return nil }
+        do { if state == .ask { _ = try await AlarmManager.shared.requestAuthorization() }; return nil } catch { return "iOS did not ask: \(error.localizedDescription) (\((error as NSError).domain) \((error as NSError).code))" }
     }
     /// Rings in a few seconds. `ring`: which one of the Pi, so that Stop reaches the Pi too.
     static func ring(_ title: String, _ ring: String, _ place: String, in seconds: Double = 2) async throws {

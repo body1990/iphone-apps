@@ -9,7 +9,7 @@ import SwiftUI
     @Published var shut = UserDefaults.standard.bool(forKey: "shut.two")
     private(set) lazy var screen: UIViewController = { let c = UIHostingController(rootView: StartView(s: self)); c.view.backgroundColor = UIColor(Hue.ground)
         #if DEBUG
-        c.view.isHidden = UserDefaults.standard.bool(forKey: "pages")          // the tests of the pages
+        c.view.isHidden = UserDefaults.standard.bool(forKey: "nostart")          // the tests of the pages
         #endif
         return c
     }()
@@ -132,9 +132,14 @@ struct Card: ViewModifier {
 /// Bitcoin: 72 hours in candles. The finger reads one of them.
 struct BtcCard: View {
     let f: NowFeed
-    @GestureState private var finger: CGFloat?
+    @State private var finger: CGFloat?
     private let side: CGFloat = 56
-    private var bars: [[Double]] { (f.bars ?? []).filter { $0.count > 4 } }
+    /// The last candle ends at the price of now.
+    private var bars: [[Double]] {
+        var b = (f.bars ?? []).filter { $0.count > 4 }
+        if f.btc.p > 0, var l = b.popLast() { l[4] = f.btc.p; l[2] = max(l[2], f.btc.p); l[3] = min(l[3], f.btc.p); b.append(l) }
+        return b
+    }
 
     private func at(_ w: CGFloat) -> Int? { finger.map { max(0, min(bars.count - 1, Int($0 / max(1, (w - side)) * CGFloat(bars.count)))) } }
     private func said(_ w: CGFloat) -> String {
@@ -148,8 +153,7 @@ struct BtcCard: View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(alignment: .firstTextBaseline) { Text("Bitcoin").font(.system(size: 18, weight: .semibold)); Spacer(); Text(WText.change(f.btc.d, 1)).font(.system(size: 15, weight: .semibold)).foregroundStyle(Hue.tone(f.btc.d)); Text(WText.price(f.btc.p)).font(.system(size: 23, weight: .bold)) }.monospacedDigit()
                 Text(said(w)).font(.system(size: 13.5)).foregroundStyle(i == nil ? Hue.mute : Hue.ink).monospacedDigit().lineLimit(1).minimumScaleFactor(0.75)
-                Canvas { c, size in draw(&c, size, i) }.frame(height: 226).contentShape(Rectangle())
-                    .simultaneousGesture(DragGesture(minimumDistance: 0).updating($finger) { v, x, _ in x = v.location.x })
+                Canvas { c, size in draw(&c, size, i) }.frame(height: 226).overlay(Finger(x: $finger))
                     .onChange(of: i) { _, n in if n != nil { Buzz.go("tick") } }
                     .accessibilityLabel("Bitcoin, 72 hourly candles").accessibilityIdentifier("candles")
             }
@@ -179,6 +183,28 @@ struct BtcCard: View {
         if let i = sel, bars.indices.contains(i) {
             let x = step * (CGFloat(i) + 0.5); var p = Path(); p.move(to: CGPoint(x: x, y: 0)); p.addLine(to: CGPoint(x: x, y: h)); g.stroke(p, with: .color(Hue.ink.opacity(0.7)), style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
             let q = CGPoint(x: x, y: y(bars[i][4])); g.fill(Path(ellipseIn: CGRect(x: q.x - 4.5, y: q.y - 4.5, width: 9, height: 9)), with: .color(Hue.ink))
+        }
+    }
+}
+
+/// The finger on the chart: it reads after a short rest or when it moves sideways. Up and down still scrolls the page.
+struct Finger: UIViewRepresentable {
+    @Binding var x: CGFloat?
+    func makeCoordinator() -> Hand { Hand() }
+    func makeUIView(context: Context) -> UIView {
+        let v = UIView(), h = context.coordinator, rest = UILongPressGestureRecognizer(target: h, action: #selector(Hand.moved)), side = UIPanGestureRecognizer(target: h, action: #selector(Hand.moved))
+        rest.minimumPressDuration = 0.13; side.delegate = h; side.maximumNumberOfTouches = 1
+        v.addGestureRecognizer(rest); v.addGestureRecognizer(side); h.say = { x = $0 }
+        return v
+    }
+    func updateUIView(_ v: UIView, context: Context) { context.coordinator.say = { x = $0 } }
+
+    @MainActor final class Hand: NSObject, UIGestureRecognizerDelegate {
+        var say: (CGFloat?) -> Void = { _ in }
+        @objc func moved(_ g: UIGestureRecognizer) { say(g.state == .began || g.state == .changed ? g.location(in: g.view).x : nil) }
+        func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
+            guard let p = g as? UIPanGestureRecognizer else { return true }
+            let v = p.velocity(in: p.view); return abs(v.x) > abs(v.y)
         }
     }
 }

@@ -65,7 +65,7 @@ struct TradeActivity: Widget {
                 DynamicIslandExpandedRegion(.trailing) { Text(WText.change(t.pct, 1)).font(.system(size: 24, weight: .bold)).monospacedDigit().foregroundStyle(Hue.tone(t.pct)) }
                 DynamicIslandExpandedRegion(.bottom) {
                     if t.over { Text("Sold, " + t.text.replacingOccurrences(of: "sold after ", with: "")).font(.system(size: 14)).foregroundStyle(Hue.soft) }
-                    else { VStack(spacing: 6) { TradeLine(line: t.line, yb: t.yb, ys: t.ys).frame(height: 44); WayBar(way: t.way); HStack { Text(t.text); Spacer(minLength: 4); Text(WText.price(t.sell)).monospacedDigit() }.font(.system(size: 13)).foregroundStyle(Hue.soft).lineLimit(1).minimumScaleFactor(0.8) } }
+                    else { VStack(spacing: 6) { TradeLine(line: t.line, yb: t.yb, ys: t.ys).frame(height: 48); WayBar(way: t.way); HStack { Text(t.text); Spacer(minLength: 4); Text(WText.price(t.sell)).monospacedDigit() }.font(.system(size: 13)).foregroundStyle(Hue.soft).lineLimit(1).minimumScaleFactor(0.8) }.padding(.horizontal, 7).padding(.bottom, 5) }
                 }
             } compactLeading: { CoinDisc(s: t.s, size: 23) }
               compactTrailing: { Text(WText.change(t.pct, 1)).font(.system(size: 14, weight: .bold)).monospacedDigit().foregroundStyle(Hue.tone(t.pct)) }

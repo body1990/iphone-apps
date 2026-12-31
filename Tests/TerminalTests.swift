@@ -17,7 +17,7 @@ import XCTest
     }
 
     func test_1_everything() {
-        app.launchArguments = ["-pages", "1", "-home", "http://100.66.0.1:8201", "-user", "test"]
+        app.launchArguments = ["-nostart", "1", "-home", "http://100.66.0.1:8201", "-user", "test"]
         app.launch()
         sign("wrong-pass"); shot("1-sign-in"); sleep(2); sign("test-pass-123")
         for t in ["Inline script", "Password", "Sending", "Portfolio lock", "Error answers", "Stopping", "Thirty at once", "Memory", "Bitget live", "Binance live"] {
@@ -36,30 +36,30 @@ import XCTest
 
     /// The second start: no question any more, the new pages are there, and also without a connection.
     func test_2_again() {
-        app.launchArguments = ["-pages", "1", "-home", "http://100.66.0.1:8201", "-user", "test"]
+        app.launchArguments = ["-nostart", "1", "-home", "http://100.66.0.1:8201", "-user", "test"]
         app.launch()
         let begin = Date()
         XCTAssertTrue(text("home, new pages").waitForExistence(timeout: 20)); print("SECONDS TO THE FIRST PAGE", Date().timeIntervalSince(begin))
         XCTAssertTrue(text("Portfolio lock works").waitForExistence(timeout: 20)); XCTAssertFalse(app.alerts.firstMatch.exists)
         XCTAssertTrue(text("Memory").waitForExistence(timeout: 20)); print("RESULT", text("Memory").label)
-        app.terminate(); app.launchArguments = ["-pages", "1", "-home", "http://100.66.0.1:8299"]; app.launch()
+        app.terminate(); app.launchArguments = ["-nostart", "1", "-home", "http://100.66.0.1:8299"]; app.launch()
         XCTAssertTrue(text("home, new pages").waitForExistence(timeout: 20)); XCTAssertTrue(text("No connection to the Pi").waitForExistence(timeout: 20)); shot("7-no-connection")
     }
 
     /// The way of the finished app: a key of its own, no question for a password. A site without the update is said in plain words.
     func test_3_key() {
-        app.launchArguments = ["-pages", "1", "-home", "http://100.66.0.1:8201", "-key", "test-key"]
+        app.launchArguments = ["-nostart", "1", "-home", "http://100.66.0.1:8201", "-key", "test-key"]
         app.launch()
         XCTAssertTrue(text("Portfolio lock works").waitForExistence(timeout: 30)); XCTAssertTrue(text("Binance live works").waitForExistence(timeout: 30))
         XCTAssertFalse(app.alerts.firstMatch.exists); XCTAssertFalse(text("FAILS").exists); shot("8-key")
-        app.terminate(); app.launchArguments = ["-pages", "1", "-home", "http://100.66.0.1:8201", "-key", "old-key"]; app.launch()
+        app.terminate(); app.launchArguments = ["-nostart", "1", "-home", "http://100.66.0.1:8201", "-key", "old-key"]; app.launch()
         XCTAssertTrue(app.alerts["The website needs its update"].waitForExistence(timeout: 30)); XCTAssertEqual(app.alerts.secureTextFields.count, 0); shot("9-needs-update")
         app.alerts.buttons["Try again"].tap(); sleep(2); XCTAssertTrue(app.alerts["The website needs its update"].waitForExistence(timeout: 10))
     }
 
     /// The page "Widgets": all seven with prices. The app itself draws every size and look into /tmp/shots (board-…).
     func test_4_widgets_page() {
-        app.launchArguments = ["-pages", "1", "-home", "http://100.66.0.1:8201", "-key", "test-key", "-boards", "1"]
+        app.launchArguments = ["-nostart", "1", "-home", "http://100.66.0.1:8201", "-key", "test-key", "-boards", "1"]
         app.launch()
         for t in ["Bitget live", "Binance live"] { XCTAssertTrue(text(t).waitForExistence(timeout: 40)) }          // the list above the button has stopped growing
         sleep(1); app.webViews.buttons["Widgets"].tap()
@@ -72,7 +72,7 @@ import XCTest
 
     /// A tap on a coin: the app opens there, when it runs and when it does not. Nothing else comes through that door.
     func test_5_links() {
-        app.launchArguments = ["-pages", "1", "-home", "http://100.66.0.1:8201", "-key", "test-key"]
+        app.launchArguments = ["-nostart", "1", "-home", "http://100.66.0.1:8201", "-key", "test-key"]
         app.launch(); XCTAssertTrue(text("Portfolio lock").waitForExistence(timeout: 30))
         app.open(URL(string: "btcterminal://mkt?k=binance%3Aspot%3ASOLUSDT")!)
         XCTAssertTrue(text("coin binance:spot:SOLUSDT").waitForExistence(timeout: 15)); XCTAssertTrue(app.tabBars.buttons["Markets"].isSelected); shot("l1-running")
@@ -132,7 +132,7 @@ import XCTest
         XCTAssertTrue(app.staticTexts["answer"].waitForExistence(timeout: 20)); XCTAssertEqual(app.staticTexts["answer"].label, "Nothing to do today."); sleep(2); shot("s1-start")
         let c = app.descendants(matching: .any)["candles"].firstMatch; XCTAssertTrue(c.exists)
         c.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).press(forDuration: 0.4, thenDragTo: c.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.5)), withVelocity: .slow, thenHoldForDuration: 1); shot("s2-finger")
-        app.swipeUp(); sleep(1); shot("s3-below"); XCTAssertTrue(app.descendants(matching: .any)["tonight"].firstMatch.exists); app.swipeDown(); sleep(1)
+        app.swipeUp(); sleep(1); shot("s3-below"); XCTAssertTrue(app.descendants(matching: .any)["tonight"].firstMatch.isHittable, "the page scrolls from the chart"); app.swipeDown(); sleep(1)
         for i in 1...9 { XCTAssertTrue(app.buttons["new-\(i)"].exists, "new \(i)") }
         app.buttons["new-1"].tap(); sleep(2); XCTAssertFalse(app.staticTexts["answer"].isHittable); XCTAssertTrue(text("Portfolio lock").waitForExistence(timeout: 20)); shot("s4-pages")
         for t in ["Bitget live", "Binance live"] { XCTAssertTrue(text(t).waitForExistence(timeout: 40)) }; sleep(1)
@@ -144,12 +144,13 @@ import XCTest
 
     /// Alarms, the live trade and the voice. What the pretend iPhone can not do is only told, not counted as a mistake.
     func test_8_night() {
-        app.launchArguments = ["-pages", "1", "-home", "http://100.66.0.1:8201", "-key", "test-key"]
+        app.launchArguments = ["-nostart", "1", "-home", "http://100.66.0.1:8201", "-key", "test-key"]
         app.launch()
         for t in ["Bitget live", "Binance live"] { XCTAssertTrue(text(t).waitForExistence(timeout: 40)) }; sleep(1)
         app.webViews.buttons["Speak"].tap(); XCTAssertTrue(text("Speak works").waitForExistence(timeout: 10))
         app.webViews.buttons["Night setup"].tap(); XCTAssertTrue(app.staticTexts["Hear it once"].waitForExistence(timeout: 10)); shot("n1-setup")
-        let a = app.buttons["Allow alarms"]; if a.exists { a.tap(); allow(["Allow", "Allow Alarms", "OK"]) }; sleep(1)
+        let a = app.buttons["Allow alarms"]; if a.exists { a.tap(); sleep(3); shot("n0-ask"); print("RESULT alarm question:", board.alerts.buttons.allElementsBoundByIndex.map(\.label), app.alerts.buttons.allElementsBoundByIndex.map(\.label)); allow(["Allow", "Allow Alarms", "OK"]) }; sleep(2)
+        let no = app.staticTexts["no-alarm"]; if no.exists { print("RESULT alarm:", no.label) }
         XCTAssertTrue(app.staticTexts["Allowed."].waitForExistence(timeout: 8)); app.swipeUp(); sleep(1); shot("n2-steps"); app.swipeDown(); sleep(1)
         app.buttons["Ring in 5 seconds"].tap(); XCUIDevice.shared.press(.home); sleep(9); shot("n3-ring")
         let plan = board.buttons.matching(NSPredicate(format: "label CONTAINS 'plan'")).firstMatch; print("RESULT the alarm shows:", plan.exists)
@@ -164,7 +165,7 @@ import XCTest
 
     /// The Cockpit on the home screen, and its switch.
     func test_9_cockpit() {
-        app.launchArguments = ["-pages", "1", "-home", "http://100.66.0.1:8201", "-key", "test-key"]; app.launch(); sleep(4)
+        app.launchArguments = ["-nostart", "1", "-home", "http://100.66.0.1:8201", "-key", "test-key"]; app.launch(); sleep(4)
         func say(_ t: String) { print("RESULT cockpit:", t) }
         func press(_ n: String) -> Bool { for q in [board.buttons, board.menuItems, board.staticTexts] { let e = q[n].firstMatch; if e.waitForExistence(timeout: 2), e.isHittable { e.tap(); sleep(1); return true } }; say("not found: \(n)"); return false }
         XCUIDevice.shared.press(.home); sleep(1); XCUIDevice.shared.press(.home); sleep(2); board.swipeLeft(); sleep(1)
@@ -177,7 +178,8 @@ import XCTest
         shot("c1-gallery")
         guard let add = board.buttons.matching(NSPredicate(format: "label CONTAINS 'Add Widget'")).allElementsBoundByIndex.first(where: { $0.isHittable }) else { return say("no Add button") }
         add.tap(); sleep(2); XCUIDevice.shared.press(.home); sleep(6); shot("c2-added"); say("added")
-        if let s = board.switches.matching(NSPredicate(format: "label CONTAINS 'Night alarm'")).allElementsBoundByIndex.last(where: { $0.isHittable }) ?? board.descendants(matching: .any).matching(NSPredicate(format: "label == 'Night alarm'")).allElementsBoundByIndex.last(where: { $0.isHittable }) { s.tap(); sleep(5); shot("c3-off"); say("switch tapped") } else { say("no switch") }
-        if let e = board.descendants(matching: .any).matching(NSPredicate(format: "label == 'Buy list'")).allElementsBoundByIndex.last(where: { $0.isHittable }) { e.tap(); say("Buy list opens the app: \(app.wait(for: .runningForeground, timeout: 10))"); sleep(3); shot("c4-buy") } else { say("no Buy list") }
+        func at(_ x: Double, _ y: Double) { board.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap() }
+        at(0.826, 0.628); sleep(6); shot("c3-off"); say("stays on the home screen: \(app.state != .runningForeground)")
+        at(0.2, 0.737); say("Buy list opens the app: \(app.wait(for: .runningForeground, timeout: 10))"); sleep(3); shot("c4-buy")
     }
 }
