@@ -24,6 +24,9 @@ import XCTest
             var i = 0; while !(ok.exists && ok.isHittable) && i < 14 { app.swipeUp(velocity: .fast); i += 1 }
             if !ok.exists { print("RESULT health question:", app.buttons.allElementsBoundByIndex.map { "\($0.label)|\($0.identifier)" }.joined(separator: "; ")); shot("health-question-end-\(n)") }
             ok.tap(); sleep(2)
+            // iOS 27 asks a second time: only 30 days, or everything?
+            let whole = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'All Recorded Data'")).firstMatch
+            if whole.waitForExistence(timeout: 5) { whole.tap(); sleep(1); shot("health-question-how-much-\(n)"); app.buttons.matching(NSPredicate(format: "label == 'Allow'")).firstMatch.tap(); sleep(3) }
         }
     }
 

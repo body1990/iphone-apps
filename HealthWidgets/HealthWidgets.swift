@@ -50,6 +50,7 @@ struct VFace: View {
     var body: some View {
         VBoard(kind: kind, got: m.got, now: m.date, press: { p, face in AnyView(Toggle(isOn: p.done, intent: TickIntent(p, m.got.feed?.day ?? "", kind.rawValue)) { EmptyView() }.toggleStyle(TickStyle(face: face))) })
             .privacySensitive()
+            .contentTransition(.identity).transaction { $0.animation = nil }                  // a tick is there at once, without a fade
             .widgetURL(URL(string: "myhealth://open/" + (m.got.code != nil ? "widgets" : kind.page)))
             .containerBackground(for: .widget) { VBack(kind: kind, ink: Ink(dark: scheme == .dark)) }
     }
@@ -57,7 +58,7 @@ struct VFace: View {
 /// iOS keeps both faces of a switch and shows the other one at the tap, long before the Pi has answered. If the tick did not arrive, the next picture takes it back.
 struct TickStyle: ToggleStyle {
     let face: (Bool) -> AnyView
-    func makeBody(configuration: Configuration) -> some View { face(configuration.isOn) }
+    func makeBody(configuration: Configuration) -> some View { face(configuration.isOn).transition(.identity).contentTransition(.identity) }
 }
 private func face(_ k: VKind, _ f: [WidgetFamily]) -> some WidgetConfiguration {
     StaticConfiguration(kind: "health." + k.rawValue, provider: VProvider(kind: k)) { VFace(m: $0, kind: k) }.configurationDisplayName(k.title).description(k.say).supportedFamilies(f).contentMarginsDisabled()
