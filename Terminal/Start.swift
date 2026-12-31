@@ -4,7 +4,9 @@ import SwiftUI
 /// The start screen (idea 7): one sentence that says what to do today, Bitcoin under the finger, tonight, the six rooms. It lies over the
 /// pages, which are already loading behind it.
 @MainActor final class Start: ObservableObject {
-    @Published var got = NowGot(feed: WidgetPi.kept()), seen = Set(UserDefaults.standard.array(forKey: "seen.two") as? [Int] ?? []), shut = UserDefaults.standard.bool(forKey: "shut.two")
+    @Published var got = NowGot(feed: WidgetPi.kept())
+    @Published var seen = Set(UserDefaults.standard.array(forKey: "seen.two") as? [Int] ?? [])
+    @Published var shut = UserDefaults.standard.bool(forKey: "shut.two")
     private(set) lazy var screen: UIViewController = { let c = UIHostingController(rootView: StartView(s: self)); c.view.backgroundColor = UIColor(Hue.ground)
         #if DEBUG
         c.view.isHidden = UserDefaults.standard.bool(forKey: "pages")          // the tests of the pages

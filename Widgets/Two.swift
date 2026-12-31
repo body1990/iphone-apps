@@ -72,8 +72,12 @@ struct TradeActivity: Widget {
               minimal: { CoinDisc(s: t.s, size: 23) }
             .widgetURL(WLink.page("slide")).keylineTint(Hue.green)
         }
-        if #available(iOS 18.0, *) { return c.supplementalActivityFamilies([.small]) } else { return c }
+        return c.onWatch()
     }
+}
+private extension WidgetConfiguration {
+    /// The small form for the Watch, since iOS 18.
+    func onWatch() -> some WidgetConfiguration { if #available(iOS 18.0, *) { return supplementalActivityFamilies([.small]) } else { return self } }
 }
 struct TradeLock: View {
     let state: TradeAttributes.ContentState, old: Bool
