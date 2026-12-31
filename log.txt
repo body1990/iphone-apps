@@ -1,0 +1,46 @@
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+Xcode 27.2
+Build version 27B52
+swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+** BUILD SUCCEEDED **
+warning: All interface orientations must be supported unless the app requires full screen. (in target 'BTCTerminal' from project 'Apps')
+Test Case '-[TerminalTests.TerminalTests test_1_everything]' started.
+RESULT • Inline script works
+RESULT • Password works
+RESULT • Sending works
+RESULT • Portfolio lock works 200
+RESULT • Error answers works
+RESULT • Stopping works AbortError
+RESULT • Thirty at once works 157 ms
+RESULT • Memory works visit 1
+RESULT • Bitget live works
+RESULT • Binance live works
+Test Case '-[TerminalTests.TerminalTests test_1_everything]' passed (174.504 seconds).
+Test Case '-[TerminalTests.TerminalTests test_2_again]' started.
+SECONDS TO THE FIRST PAGE 17.697066068649292
+RESULT • Memory works visit 3
+Test Case '-[TerminalTests.TerminalTests test_2_again]' passed (67.418 seconds).
+Test Case '-[TerminalTests.TerminalTests test_3_key]' started.
+Test Case '-[TerminalTests.TerminalTests test_3_key]' passed (44.979 seconds).
+Test Case '-[TerminalTests.TerminalTests test_4_widgets_page]' started.
+Test Case '-[TerminalTests.TerminalTests test_4_widgets_page]' passed (66.864 seconds).
+Test Case '-[TerminalTests.TerminalTests test_5_links]' started.
+Test Case '-[TerminalTests.TerminalTests test_5_links]' passed (111.455 seconds).
+Test Case '-[TerminalTests.TerminalTests test_7_start]' started.
+Test Case '-[TerminalTests.TerminalTests test_7_start]' passed (236.647 seconds).
+Test Case '-[TerminalTests.TerminalTests test_8_night]' started.
+RESULT alarm question: [] []
+RESULT Settings has the switch: false []
+RESULT alarms allowed: false
+Test Case '-[TerminalTests.TerminalTests test_8_night]' passed (110.020 seconds).
+Test Case '-[TerminalTests.TerminalTests test_8_trade]' started.
+Test Case '-[TerminalTests.TerminalTests test_8_trade]' passed (74.771 seconds).
+Test Case '-[TerminalTests.TerminalTests test_9_cockpit]' started.
+RESULT cockpit: added
+RESULT cockpit: stays on the home screen: true
+RESULT cockpit: Buy list opens the app: true
+Test Case '-[TerminalTests.TerminalTests test_9_cockpit]' passed (84.456 seconds).
+** TEST SUCCEEDED **
+commit 7187740f01d8ee98bafa68ca907b580f7b135879 result success

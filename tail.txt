@@ -1,0 +1,900 @@
+    t =    50.90s Waiting 20.0s for StaticText (First Match) to exist
+    t =    51.96s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    51.96s         Checking existence of `StaticText (First Match)`
+    t =    53.29s         Capturing element debug description
+    t =    53.92s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    53.92s         Checking existence of `StaticText (First Match)`
+    t =    54.74s         Capturing element debug description
+    t =    54.92s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    54.92s         Checking existence of `StaticText (First Match)`
+    t =    56.02s         Capturing element debug description
+    t =    56.92s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    56.92s         Checking existence of `StaticText (First Match)`
+    t =    57.51s         Capturing element debug description
+    t =    57.91s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    57.91s         Checking existence of `StaticText (First Match)`
+    t =    58.05s         Capturing element debug description
+    t =    58.91s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    58.91s         Checking existence of `StaticText (First Match)`
+    t =    58.97s         Capturing element debug description
+    t =    59.92s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    59.92s         Checking existence of `StaticText (First Match)`
+    t =    60.01s         Capturing element debug description
+    t =    60.94s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    60.94s         Checking existence of `StaticText (First Match)`
+    t =    61.13s         Capturing element debug description
+    t =    61.90s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    61.90s         Checking existence of `StaticText (First Match)`
+    t =    62.10s         Capturing element debug description
+    t =    62.92s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    62.92s         Checking existence of `StaticText (First Match)`
+    t =    63.02s         Capturing element debug description
+    t =    63.92s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    63.92s         Checking existence of `StaticText (First Match)`
+    t =    64.20s Waiting 60.0s for StaticText (First Match) to exist
+    t =    65.25s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    65.26s         Checking existence of `StaticText (First Match)`
+    t =    65.70s Tear Down
+Test Case '-[TerminalTests.TerminalTests test_2_again]' passed (67.418 seconds).
+Test Case '-[TerminalTests.TerminalTests test_3_key]' started.
+    t =     0.00s Start Test at 2026-12-31 11:12:29.954
+    t =     0.04s Set Up
+    t =     0.04s Open app.btcterminal.mine
+    t =     0.04s     Launch app.btcterminal.mine
+    t =     0.04s         Terminate app.btcterminal.mine:14405
+2026-12-31 11:12:31.032 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:12:31.032 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.44s         Setting up automation session
+    t =     7.26s         Wait for app.btcterminal.mine to idle
+    t =     9.54s Waiting 30.0s for StaticText (First Match) to exist
+    t =    10.59s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    10.59s         Checking existence of `StaticText (First Match)`
+    t =    11.94s Ignoring failure to get hierarchy for remote element in process 14543 (Error getting main window kAXErrorServerNotFound)
+    t =    11.94s         Capturing element debug description
+    t =    12.57s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    12.57s         Checking existence of `StaticText (First Match)`
+    t =    13.47s         Capturing element debug description
+    t =    13.57s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    13.57s         Checking existence of `StaticText (First Match)`
+    t =    14.35s         Capturing element debug description
+    t =    14.54s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    14.54s         Checking existence of `StaticText (First Match)`
+    t =    15.42s         Capturing element debug description
+    t =    15.54s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    15.54s         Checking existence of `StaticText (First Match)`
+    t =    16.34s         Capturing element debug description
+    t =    16.54s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    16.54s         Checking existence of `StaticText (First Match)`
+    t =    17.24s         Capturing element debug description
+    t =    17.57s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    17.57s         Checking existence of `StaticText (First Match)`
+    t =    18.70s         Capturing element debug description
+    t =    19.55s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    19.55s         Checking existence of `StaticText (First Match)`
+    t =    20.34s         Capturing element debug description
+    t =    20.55s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    20.55s         Checking existence of `StaticText (First Match)`
+    t =    20.71s         Capturing element debug description
+    t =    21.54s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    21.54s         Checking existence of `StaticText (First Match)`
+    t =    21.73s         Capturing element debug description
+    t =    22.58s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    22.59s         Checking existence of `StaticText (First Match)`
+    t =    23.30s Waiting 30.0s for StaticText (First Match) to exist
+    t =    24.38s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    24.38s         Checking existence of `StaticText (First Match)`
+    t =    25.47s Checking existence of `Alert (First Match)`
+    t =    26.56s Checking existence of `StaticText (First Match)`
+    t =    28.31s Terminate app.btcterminal.mine:14531
+    t =    30.31s Open app.btcterminal.mine
+    t =    30.32s     Launch app.btcterminal.mine
+2026-12-31 11:13:00.353 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:13:00.353 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    32.10s         Setting up automation session
+    t =    36.59s         Wait for app.btcterminal.mine to idle
+    t =    38.65s Waiting 30.0s for "The website needs its update" Alert to exist
+    t =    39.70s     Checking `Expect predicate `existsNoRetry == 1` for object "The website needs its update" Alert`
+    t =    39.70s         Checking existence of `"The website needs its update" Alert`
+    t =    40.08s Ignoring failure to get hierarchy for remote element in process 14593 (Error getting main window kAXErrorServerNotFound)
+    t =    40.11s Get number of matches for: Descendants matching type SecureTextField
+    t =    40.16s Ignoring failure to get hierarchy for remote element in process 14593 (Error getting main window kAXErrorServerNotFound)
+    t =    40.30s Tap "Try again" Button
+    t =    40.30s     Wait for app.btcterminal.mine to idle
+    t =    40.31s     Find the "Try again" Button
+    t =    40.36s Ignoring failure to get hierarchy for remote element in process 14593 (Error getting main window kAXErrorServerNotFound)
+    t =    40.42s     Check for interrupting elements affecting "Try again" Button
+    t =    40.51s Ignoring failure to get hierarchy for remote element in process 14593 (Error getting main window kAXErrorServerNotFound)
+    t =    40.64s     Synthesize event
+    t =    41.06s     Wait for app.btcterminal.mine to idle
+    t =    43.35s Waiting 10.0s for "The website needs its update" Alert to exist
+    t =    44.37s     Checking `Expect predicate `existsNoRetry == 1` for object "The website needs its update" Alert`
+    t =    44.37s         Checking existence of `"The website needs its update" Alert`
+    t =    44.49s Tear Down
+Test Case '-[TerminalTests.TerminalTests test_3_key]' passed (44.979 seconds).
+Test Case '-[TerminalTests.TerminalTests test_4_widgets_page]' started.
+    t =     0.00s Start Test at 2026-12-31 11:13:14.933
+    t =     0.03s Set Up
+    t =     0.03s Open app.btcterminal.mine
+    t =     0.03s     Launch app.btcterminal.mine
+    t =     0.03s         Terminate app.btcterminal.mine:14583
+2026-12-31 11:13:15.986 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:13:15.986 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.41s         Setting up automation session
+    t =     6.86s         Wait for app.btcterminal.mine to idle
+    t =     8.86s Waiting 40.0s for StaticText (First Match) to exist
+    t =     9.86s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =     9.86s         Checking existence of `StaticText (First Match)`
+    t =    10.50s         Capturing element debug description
+    t =    10.92s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    10.92s         Checking existence of `StaticText (First Match)`
+    t =    11.51s Ignoring failure to get hierarchy for remote element in process 14615 (Error getting main window kAXErrorServerNotFound)
+    t =    11.52s         Capturing element debug description
+    t =    11.95s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    11.95s         Checking existence of `StaticText (First Match)`
+    t =    12.93s Ignoring failure to get hierarchy for remote element in process 14615 (Error getting main window kAXErrorServerNotFound)
+    t =    12.94s         Capturing element debug description
+    t =    13.87s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    13.87s         Checking existence of `StaticText (First Match)`
+    t =    14.18s         Capturing element debug description
+    t =    14.88s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    14.88s         Checking existence of `StaticText (First Match)`
+    t =    14.93s         Capturing element debug description
+    t =    15.86s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    15.86s         Checking existence of `StaticText (First Match)`
+    t =    15.94s         Capturing element debug description
+    t =    16.87s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    16.87s         Checking existence of `StaticText (First Match)`
+    t =    16.94s         Capturing element debug description
+    t =    17.86s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    17.87s         Checking existence of `StaticText (First Match)`
+    t =    17.93s         Capturing element debug description
+    t =    18.87s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    18.87s         Checking existence of `StaticText (First Match)`
+    t =    18.99s         Capturing element debug description
+    t =    19.92s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    19.92s         Checking existence of `StaticText (First Match)`
+    t =    20.00s         Capturing element debug description
+    t =    20.86s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    20.86s         Checking existence of `StaticText (First Match)`
+    t =    20.95s         Capturing element debug description
+    t =    21.87s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    21.87s         Checking existence of `StaticText (First Match)`
+    t =    21.94s         Capturing element debug description
+    t =    22.89s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    22.89s         Checking existence of `StaticText (First Match)`
+    t =    23.10s         Capturing element debug description
+    t =    23.92s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    23.92s         Checking existence of `StaticText (First Match)`
+    t =    24.10s         Capturing element debug description
+    t =    24.95s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    24.95s         Checking existence of `StaticText (First Match)`
+    t =    25.12s Waiting 40.0s for StaticText (First Match) to exist
+    t =    26.12s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    26.12s         Checking existence of `StaticText (First Match)`
+    t =    27.32s Tap "Widgets" Button
+    t =    27.32s     Wait for app.btcterminal.mine to idle
+    t =    27.32s     Find the "Widgets" Button
+    t =    27.46s     Check for interrupting elements affecting "Widgets" Button
+    t =    27.55s     Synthesize event
+    t =    27.88s     Wait for app.btcterminal.mine to idle
+    t =    33.94s Waiting 15.0s for "Tap Edit, then Add Widget" StaticText to exist
+    t =    34.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Tap Edit, then Add Widget" StaticText`
+    t =    34.99s         Checking existence of `"Tap Edit, then Add Widget" StaticText`
+    t =    43.82s Tap "White" Button
+    t =    43.82s     Wait for app.btcterminal.mine to idle
+    t =    43.82s     Find the "White" Button
+    t =    44.02s     Check for interrupting elements affecting "White" Button
+    t =    44.25s     Synthesize event
+    t =    44.58s     Wait for app.btcterminal.mine to idle
+    t =    46.20s Tap "Blue, orange" Button
+    t =    46.20s     Wait for app.btcterminal.mine to idle
+    t =    46.20s     Find the "Blue, orange" Button
+    t =    46.47s     Check for interrupting elements affecting "Blue, orange" Button
+    t =    46.66s     Synthesize event
+    t =    47.00s     Wait for app.btcterminal.mine to idle
+    t =    48.58s Tap "Best first" Button
+    t =    48.58s     Wait for app.btcterminal.mine to idle
+    t =    48.59s     Find the "Best first" Button
+    t =    48.83s     Check for interrupting elements affecting "Best first" Button
+    t =    49.04s     Synthesize event
+    t =    49.36s     Wait for app.btcterminal.mine to idle
+    t =    54.29s Checking existence of `"The Pi did not keep this. Is there a connection?" StaticText`
+    t =    54.51s Tap "Navy" Button
+    t =    54.51s     Wait for app.btcterminal.mine to idle
+    t =    54.51s     Find the "Navy" Button
+    t =    54.72s     Check for interrupting elements affecting "Navy" Button
+    t =    54.93s     Synthesize event
+    t =    55.26s     Wait for app.btcterminal.mine to idle
+    t =    56.67s Tap "Green, red" Button
+    t =    56.67s     Wait for app.btcterminal.mine to idle
+    t =    56.67s     Find the "Green, red" Button
+    t =    57.17s     Check for interrupting elements affecting "Green, red" Button
+    t =    57.39s     Synthesize event
+    t =    57.76s     Wait for app.btcterminal.mine to idle
+    t =    59.35s Tap "My order" Button
+    t =    59.35s     Wait for app.btcterminal.mine to idle
+    t =    59.36s     Find the "My order" Button
+    t =    59.67s     Check for interrupting elements affecting "My order" Button
+    t =    59.87s     Synthesize event
+    t =    60.21s     Wait for app.btcterminal.mine to idle
+    t =    63.84s Tap "Done" Button
+    t =    63.84s     Wait for app.btcterminal.mine to idle
+    t =    63.84s     Find the "Done" Button
+    t =    64.08s     Check for interrupting elements affecting "Done" Button
+    t =    64.29s     Synthesize event
+    t =    64.62s     Wait for app.btcterminal.mine to idle
+    t =    65.46s Waiting 5.0s for "Markets" Button to exist
+    t =    66.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Markets" Button`
+    t =    66.48s         Checking existence of `"Markets" Button`
+    t =    66.57s Tear Down
+Test Case '-[TerminalTests.TerminalTests test_4_widgets_page]' passed (66.864 seconds).
+Test Case '-[TerminalTests.TerminalTests test_5_links]' started.
+    t =     0.00s Start Test at 2026-12-31 11:14:21.797
+    t =     0.05s Set Up
+    t =     0.05s Open app.btcterminal.mine
+    t =     0.06s     Launch app.btcterminal.mine
+    t =     0.06s         Terminate app.btcterminal.mine:14606
+2026-12-31 11:14:23.007 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:14:23.010 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.72s         Setting up automation session
+    t =     7.89s         Wait for app.btcterminal.mine to idle
+    t =    10.46s Waiting 30.0s for StaticText (First Match) to exist
+    t =    11.48s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    11.48s         Checking existence of `StaticText (First Match)`
+    t =    11.91s Ignoring failure to get hierarchy for remote element in process 15077 (Error getting main window kAXErrorServerNotFound)
+    t =    11.92s         Capturing element debug description
+    t =    12.53s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    12.53s         Checking existence of `StaticText (First Match)`
+    t =    12.69s Ignoring failure to get hierarchy for remote element in process 15077 (Error getting main window kAXErrorServerNotFound)
+    t =    12.69s         Capturing element debug description
+    t =    13.48s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    13.48s         Checking existence of `StaticText (First Match)`
+    t =    13.68s         Capturing element debug description
+    t =    14.53s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    14.53s         Checking existence of `StaticText (First Match)`
+    t =    14.73s         Capturing element debug description
+    t =    15.48s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    15.48s         Checking existence of `StaticText (First Match)`
+    t =    15.67s         Capturing element debug description
+    t =    16.53s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    16.53s         Checking existence of `StaticText (First Match)`
+    t =    16.57s         Capturing element debug description
+    t =    17.50s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    17.50s         Checking existence of `StaticText (First Match)`
+    t =    17.56s         Capturing element debug description
+    t =    18.48s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    18.48s         Checking existence of `StaticText (First Match)`
+    t =    18.54s         Capturing element debug description
+    t =    19.48s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    19.48s         Checking existence of `StaticText (First Match)`
+    t =    19.53s         Capturing element debug description
+    t =    20.48s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    20.48s         Checking existence of `StaticText (First Match)`
+    t =    20.61s         Capturing element debug description
+    t =    21.53s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    21.53s         Checking existence of `StaticText (First Match)`
+    t =    21.59s         Capturing element debug description
+    t =    22.46s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    22.46s         Checking existence of `StaticText (First Match)`
+    t =    22.99s         Capturing element debug description
+    t =    23.49s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    23.49s         Checking existence of `StaticText (First Match)`
+    t =    23.72s Open app.btcterminal.mine with URL btcterminal://mkt?k=binance%3Aspot%3ASOLUSDT
+    t =    23.72s     Launch app.btcterminal.mine
+2026-12-31 11:14:45.535 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:14:45.535 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    25.70s         Setting up automation session
+    t =    31.33s         Wait for app.btcterminal.mine to idle
+    t =    33.94s Waiting 15.0s for StaticText (First Match) to exist
+    t =    34.99s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    34.99s         Checking existence of `StaticText (First Match)`
+    t =    35.40s Ignoring failure to get hierarchy for remote element in process 15181 (Error getting main window kAXErrorServerNotFound)
+    t =    35.40s         Capturing element debug description
+    t =    36.04s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    36.04s         Checking existence of `StaticText (First Match)`
+    t =    36.27s Ignoring failure to get hierarchy for remote element in process 15181 (Error getting main window kAXErrorServerNotFound)
+    t =    36.28s         Capturing element debug description
+    t =    36.99s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    36.99s         Checking existence of `StaticText (First Match)`
+    t =    37.10s Ignoring failure to get hierarchy for remote element in process 15181 (Error getting main window kAXErrorServerNotFound)
+    t =    37.12s         Capturing element debug description
+    t =    37.95s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    37.96s         Checking existence of `StaticText (First Match)`
+    t =    38.08s         Capturing element debug description
+    t =    39.01s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    39.01s         Checking existence of `StaticText (First Match)`
+    t =    39.14s         Capturing element debug description
+    t =    39.97s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    39.97s         Checking existence of `StaticText (First Match)`
+    t =    40.09s         Capturing element debug description
+    t =    41.03s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    41.03s         Checking existence of `StaticText (First Match)`
+    t =    41.14s         Capturing element debug description
+    t =    41.96s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    41.96s         Checking existence of `StaticText (First Match)`
+    t =    42.00s         Capturing element debug description
+    t =    42.95s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    42.95s         Checking existence of `StaticText (First Match)`
+    t =    43.00s         Capturing element debug description
+    t =    43.94s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    43.95s         Checking existence of `StaticText (First Match)`
+    t =    43.99s         Capturing element debug description
+    t =    44.95s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    44.97s         Checking existence of `StaticText (First Match)`
+    t =    45.18s Find the "Markets" Button
+    t =    45.97s Terminate app.btcterminal.mine:15099
+    t =    47.03s Open app.btcterminal.mine with URL btcterminal://mkt?k=yahoo%3A%3A%5EVIX
+    t =    47.03s     Launch app.btcterminal.mine
+2026-12-31 11:15:08.847 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:15:08.847 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    47.96s         Setting up automation session
+    t =    53.79s         Wait for app.btcterminal.mine to idle
+    t =    56.53s Waiting 30.0s for StaticText (First Match) to exist
+    t =    57.59s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    57.59s         Checking existence of `StaticText (First Match)`
+    t =    58.19s Ignoring failure to get hierarchy for remote element in process 15525 (Error getting main window kAXErrorServerNotFound)
+    t =    58.19s         Capturing element debug description
+    t =    58.59s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    58.59s         Checking existence of `StaticText (First Match)`
+    t =    58.92s Ignoring failure to get hierarchy for remote element in process 15525 (Error getting main window kAXErrorServerNotFound)
+    t =    58.93s         Capturing element debug description
+    t =    59.55s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    59.55s         Checking existence of `StaticText (First Match)`
+    t =    59.66s Ignoring failure to get hierarchy for remote element in process 15525 (Error getting main window kAXErrorServerNotFound)
+    t =    59.67s         Capturing element debug description
+    t =    60.59s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    60.59s         Checking existence of `StaticText (First Match)`
+    t =    60.75s         Capturing element debug description
+    t =    61.60s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    61.60s         Checking existence of `StaticText (First Match)`
+    t =    61.89s         Capturing element debug description
+    t =    62.59s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    62.59s         Checking existence of `StaticText (First Match)`
+    t =    62.78s         Capturing element debug description
+    t =    63.59s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    63.59s         Checking existence of `StaticText (First Match)`
+    t =    63.68s         Capturing element debug description
+    t =    64.54s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    64.54s         Checking existence of `StaticText (First Match)`
+    t =    64.63s         Capturing element debug description
+    t =    65.58s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    65.59s         Checking existence of `StaticText (First Match)`
+    t =    65.65s         Capturing element debug description
+    t =    66.61s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    66.61s         Checking existence of `StaticText (First Match)`
+    t =    66.70s         Capturing element debug description
+    t =    67.54s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    67.54s         Checking existence of `StaticText (First Match)`
+    t =    67.70s         Capturing element debug description
+    t =    68.59s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    68.59s         Checking existence of `StaticText (First Match)`
+    t =    69.80s Open app.btcterminal.mine with URL btcterminal://mkt?k=binance%3Aspot%3A%3Cb%3E
+    t =    69.81s     Launch app.btcterminal.mine
+2026-12-31 11:15:31.640 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:15:31.640 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    77.37s         Setting up automation session
+    t =    84.58s         Wait for app.btcterminal.mine to idle
+    t =    90.60s Checking existence of `StaticText (First Match)`
+    t =    92.71s Tear Down
+Test Case '-[TerminalTests.TerminalTests test_5_links]' passed (111.455 seconds).
+Test Case '-[TerminalTests.TerminalTests test_7_start]' started.
+    t =     0.00s Start Test at 2026-12-31 11:16:13.253
+    t =     0.10s Set Up
+    t =     0.10s Open app.btcterminal.mine
+    t =     0.10s     Launch app.btcterminal.mine
+    t =     0.11s         Terminate app.btcterminal.mine:15577
+2026-12-31 11:16:21.926 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:16:21.927 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    23.40s         Setting up automation session
+    t =    28.77s         Wait for app.btcterminal.mine to idle
+    t =    32.31s Waiting 20.0s for "answer" StaticText to exist
+    t =    33.37s     Checking `Expect predicate `existsNoRetry == 1` for object "answer" StaticText`
+    t =    33.37s         Checking existence of `"answer" StaticText`
+    t =    39.52s Find the "answer" StaticText
+    t =    48.51s Checking existence of `"candles" Any`
+    t =    79.77s Checking existence of `"candles" Any` (retry 1)
+    t =   111.63s Checking existence of `"candles" Any` (retry 2)
+    t =   131.45s Press "candles" Any[0.30, 0.50] for 0.4 seconds, then drag to "candles" Any[0.55, 0.50] with velocity of 250.00 pixels per second, and then hold for 1.0 seconds 
+    t =   131.45s     Wait for app.btcterminal.mine to idle
+    t =   131.95s     Find the "candles" Any
+    t =   133.81s     Check for interrupting elements affecting "candles" Other
+    t =   137.66s     Synthesize event
+    t =   137.66s         Find the "candles" Other
+    t =   140.62s         Find the "candles" Other
+    t =   150.48s         Find the "candles" Other
+    t =   153.21s         Find the "candles" Other
+    t =   153.92s         Find the "candles" Other
+    t =   158.94s     Wait for app.btcterminal.mine to idle
+    t =   159.23s Swipe up Target Application 'app.btcterminal.mine'
+    t =   159.23s     Wait for app.btcterminal.mine to idle
+    t =   159.24s     Find the Target Application 'app.btcterminal.mine'
+    t =   159.60s     Check for interrupting elements affecting "BTC Terminal" Application
+    t =   159.88s     Synthesize event
+    t =   160.38s     Wait for app.btcterminal.mine to idle
+    t =   162.35s Find the "tonight" Any
+    t =   163.90s Swipe down Target Application 'app.btcterminal.mine'
+    t =   163.90s     Wait for app.btcterminal.mine to idle
+    t =   163.90s     Find the Target Application 'app.btcterminal.mine'
+    t =   164.04s     Check for interrupting elements affecting "BTC Terminal" Application
+    t =   164.23s     Synthesize event
+    t =   165.49s     Wait for app.btcterminal.mine to idle
+    t =   166.74s Checking existence of `"new-1" Button`
+    t =   167.13s Checking existence of `"new-2" Button`
+    t =   167.35s Checking existence of `"new-3" Button`
+    t =   167.55s Checking existence of `"new-4" Button`
+    t =   167.95s Checking existence of `"new-5" Button`
+    t =   168.52s Checking existence of `"new-6" Button`
+    t =   168.82s Checking existence of `"new-7" Button`
+    t =   169.09s Checking existence of `"new-8" Button`
+    t =   169.45s Checking existence of `"new-9" Button`
+    t =   170.16s Tap "new-1" Button
+    t =   170.16s     Wait for app.btcterminal.mine to idle
+    t =   170.16s     Find the "new-1" Button
+    t =   170.33s     Check for interrupting elements affecting "new-1" Button
+    t =   170.55s     Synthesize event
+    t =   171.20s     Wait for app.btcterminal.mine to idle
+    t =   173.40s Find the "answer" StaticText
+    t =   174.52s     Find the "answer" StaticText (retry 1)
+    t =   175.58s     Find the "answer" StaticText (retry 2)
+    t =   175.67s Waiting 20.0s for StaticText (First Match) to exist
+    t =   176.67s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   176.67s         Checking existence of `StaticText (First Match)`
+    t =   177.06s Waiting 40.0s for StaticText (First Match) to exist
+    t =   178.11s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   178.12s         Checking existence of `StaticText (First Match)`
+    t =   179.06s Waiting 40.0s for StaticText (First Match) to exist
+    t =   180.14s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   180.14s         Checking existence of `StaticText (First Match)`
+    t =   181.41s Tap "Start screen" Button
+    t =   181.41s     Wait for app.btcterminal.mine to idle
+    t =   181.42s     Find the "Start screen" Button
+    t =   181.51s     Check for interrupting elements affecting "Start screen" Button
+    t =   181.62s     Synthesize event
+    t =   182.14s     Wait for app.btcterminal.mine to idle
+    t =   185.12s Find the "answer" StaticText
+    t =   185.30s Tap "room-Buy" Button
+    t =   185.30s     Wait for app.btcterminal.mine to idle
+    t =   185.31s     Find the "room-Buy" Button
+    t =   185.48s     Check for interrupting elements affecting "room-Buy" Button
+    t =   185.59s     Synthesize event
+    t =   185.92s     Wait for app.btcterminal.mine to idle
+    t =   186.94s Find the "answer" StaticText
+    t =   188.05s     Find the "answer" StaticText (retry 1)
+    t =   189.15s     Find the "answer" StaticText (retry 2)
+    t =   189.49s Open app.btcterminal.mine with URL btcterminal://start
+    t =   189.49s     Launch app.btcterminal.mine
+2026-12-31 11:19:23.233 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:19:23.245 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   192.10s         Setting up automation session
+    t =   199.08s         Wait for app.btcterminal.mine to idle
+    t =   206.12s Waiting 2.0s for "Open" Button to exist
+    t =   207.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Open" Button`
+    t =   207.14s         Checking existence of `"Open" Button`
+    t =   207.41s         Capturing element debug description
+    t =   208.12s     Checking `Expect predicate `existsNoRetry == 1` for object "Open" Button`
+    t =   208.12s         Checking existence of `"Open" Button`
+    t =   208.20s         Capturing element debug description
+    t =   208.20s     Checking existence of `"Open" Button`
+    t =   208.28s Collecting debug information to assist test failure triage
+    t =   208.29s     Requesting snapshot of accessibility hierarchy for app with pid 3429
+    t =   208.38s Find the "answer" StaticText
+    t =   209.39s Terminate app.btcterminal.mine:16861
+    t =   213.44s Open app.btcterminal.mine
+    t =   213.44s     Launch app.btcterminal.mine
+2026-12-31 11:19:46.766 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:19:46.766 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   215.34s         Setting up automation session
+    t =   221.92s         Wait for app.btcterminal.mine to idle
+    t =   225.82s Waiting 20.0s for "answer" StaticText to exist
+    t =   226.85s     Checking `Expect predicate `existsNoRetry == 1` for object "answer" StaticText`
+    t =   226.85s         Checking existence of `"answer" StaticText`
+    t =   227.85s Ignoring failure to get hierarchy for remote element in process 17609 (Error getting main window kAXErrorServerNotFound)
+    t =   236.11s Tear Down
+Test Case '-[TerminalTests.TerminalTests test_7_start]' passed (236.647 seconds).
+Test Case '-[TerminalTests.TerminalTests test_8_night]' started.
+    t =     0.00s Start Test at 2026-12-31 11:20:09.905
+    t =     0.11s Set Up
+    t =     0.11s Open app.btcterminal.mine
+    t =     0.11s     Launch app.btcterminal.mine
+    t =     0.11s         Terminate app.btcterminal.mine:17406
+2026-12-31 11:20:11.073 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:20:11.073 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    19.86s         Setting up automation session
+    t =    26.18s         Wait for app.btcterminal.mine to idle
+    t =    29.27s Waiting 40.0s for StaticText (First Match) to exist
+    t =    30.30s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    30.30s         Checking existence of `StaticText (First Match)`
+    t =    32.27s Ignoring failure to get hierarchy for remote element in process 18929 (Error getting main window kAXErrorServerNotFound)
+    t =    32.31s         Capturing element debug description
+    t =    33.29s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    33.29s         Checking existence of `StaticText (First Match)`
+    t =    34.15s         Capturing element debug description
+    t =    34.27s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    34.27s         Checking existence of `StaticText (First Match)`
+    t =    35.06s         Capturing element debug description
+    t =    35.27s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    35.28s         Checking existence of `StaticText (First Match)`
+    t =    35.90s         Capturing element debug description
+    t =    36.32s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    36.32s         Checking existence of `StaticText (First Match)`
+    t =    36.57s Waiting 40.0s for StaticText (First Match) to exist
+    t =    37.62s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    37.62s         Checking existence of `StaticText (First Match)`
+    t =    38.92s Tap "Speak" Button
+    t =    38.92s     Wait for app.btcterminal.mine to idle
+    t =    38.93s     Find the "Speak" Button
+    t =    39.09s     Check for interrupting elements affecting "Speak" Button
+    t =    39.21s     Synthesize event
+    t =    39.53s     Wait for app.btcterminal.mine to idle
+    t =    40.78s Waiting 10.0s for StaticText (First Match) to exist
+    t =    41.82s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    41.82s         Checking existence of `StaticText (First Match)`
+    t =    42.72s Tap "Night setup" Button
+    t =    42.72s     Wait for app.btcterminal.mine to idle
+    t =    42.73s     Find the "Night setup" Button
+    t =    42.88s     Check for interrupting elements affecting "Night setup" Button
+    t =    43.06s     Synthesize event
+    t =    43.50s     Wait for app.btcterminal.mine to idle
+    t =    44.60s Waiting 10.0s for "Hear it once" StaticText to exist
+    t =    45.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Hear it once" StaticText`
+    t =    45.64s         Checking existence of `"Hear it once" StaticText`
+    t =    46.09s Checking existence of `"Allow alarms" Button`
+    t =    46.24s Tap "Allow alarms" Button
+    t =    46.24s     Wait for app.btcterminal.mine to idle
+    t =    46.25s     Find the "Allow alarms" Button
+    t =    46.39s     Check for interrupting elements affecting "Allow alarms" Button
+    t =    46.54s     Synthesize event
+    t =    46.87s     Wait for app.btcterminal.mine to idle
+    t =    50.15s Get all elements bound by index for: Descendants matching type Button
+    t =    50.27s Get all elements bound by index for: Descendants matching type Button
+RESULT alarm question: [] []
+    t =    50.43s Waiting 6.0s for "Allow" Button to exist
+    t =    51.45s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =    51.45s         Checking existence of `"Allow" Button`
+    t =    51.54s         Capturing element debug description
+    t =    52.49s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =    52.49s         Checking existence of `"Allow" Button`
+    t =    52.57s         Capturing element debug description
+    t =    53.50s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =    53.50s         Checking existence of `"Allow" Button`
+    t =    53.59s         Capturing element debug description
+    t =    54.44s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =    54.44s         Checking existence of `"Allow" Button`
+    t =    54.51s         Capturing element debug description
+    t =    55.48s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =    55.48s         Checking existence of `"Allow" Button`
+    t =    55.60s         Capturing element debug description
+    t =    56.44s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =    56.44s         Checking existence of `"Allow" Button`
+    t =    56.53s         Capturing element debug description
+    t =    56.53s     Checking existence of `"Allow" Button`
+    t =    56.61s Collecting debug information to assist test failure triage
+    t =    56.61s     Requesting snapshot of accessibility hierarchy for app with pid 3429
+    t =    56.69s Waiting 6.0s for "Allow Alarms" Button to exist
+    t =    57.74s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow Alarms" Button`
+    t =    57.74s         Checking existence of `"Allow Alarms" Button`
+    t =    57.80s         Capturing element debug description
+    t =    58.74s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow Alarms" Button`
+    t =    58.74s         Checking existence of `"Allow Alarms" Button`
+    t =    58.81s         Capturing element debug description
+    t =    59.71s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow Alarms" Button`
+    t =    59.71s         Checking existence of `"Allow Alarms" Button`
+    t =    59.79s         Capturing element debug description
+    t =    60.70s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow Alarms" Button`
+    t =    60.70s         Checking existence of `"Allow Alarms" Button`
+    t =    60.77s         Capturing element debug description
+    t =    61.71s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow Alarms" Button`
+    t =    61.71s         Checking existence of `"Allow Alarms" Button`
+    t =    61.78s         Capturing element debug description
+    t =    62.69s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow Alarms" Button`
+    t =    62.69s         Checking existence of `"Allow Alarms" Button`
+    t =    62.75s         Capturing element debug description
+    t =    62.76s     Checking existence of `"Allow Alarms" Button`
+    t =    62.81s Collecting debug information to assist test failure triage
+    t =    62.81s     Requesting snapshot of accessibility hierarchy for app with pid 3429
+    t =    62.94s Waiting 6.0s for "OK" Button to exist
+    t =    63.97s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    63.97s         Checking existence of `"OK" Button`
+    t =    64.06s         Capturing element debug description
+    t =    65.00s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    65.00s         Checking existence of `"OK" Button`
+    t =    65.07s         Capturing element debug description
+    t =    65.97s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    65.97s         Checking existence of `"OK" Button`
+    t =    66.06s         Capturing element debug description
+    t =    66.98s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    66.98s         Checking existence of `"OK" Button`
+    t =    67.06s         Capturing element debug description
+    t =    67.99s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    67.99s         Checking existence of `"OK" Button`
+    t =    68.08s         Capturing element debug description
+    t =    68.94s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    68.94s         Checking existence of `"OK" Button`
+    t =    69.01s         Capturing element debug description
+    t =    69.01s     Checking existence of `"OK" Button`
+    t =    69.05s Collecting debug information to assist test failure triage
+    t =    69.06s     Requesting snapshot of accessibility hierarchy for app with pid 3429
+    t =    71.15s Checking existence of `"no-alarm" StaticText`
+    t =    71.30s Checking existence of `"Open Settings" Button`
+    t =    71.45s Tap "Open Settings" Button
+    t =    71.45s     Wait for app.btcterminal.mine to idle
+    t =    71.46s     Find the "Open Settings" Button
+    t =    71.57s     Check for interrupting elements affecting "Open Settings" Button
+    t =    71.68s     Synthesize event
+    t =    72.33s     Wait for app.btcterminal.mine to idle
+    t =    78.72s Waiting 8.0s for Switch (First Match) to exist
+    t =    79.75s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    79.76s         Checking existence of `Switch (First Match)`
+    t =    80.31s         Capturing element debug description
+    t =    80.73s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    80.73s         Checking existence of `Switch (First Match)`
+    t =    83.26s         Capturing element debug description
+    t =    83.81s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    83.81s         Checking existence of `Switch (First Match)`
+    t =    83.95s         Capturing element debug description
+    t =    84.74s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    84.80s         Checking existence of `Switch (First Match)`
+    t =    85.17s         Capturing element debug description
+    t =    85.79s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    85.79s         Checking existence of `Switch (First Match)`
+    t =    85.86s         Capturing element debug description
+    t =    86.72s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    86.72s         Checking existence of `Switch (First Match)`
+    t =    86.85s         Capturing element debug description
+    t =    86.85s     Checking existence of `Switch (First Match)`
+    t =    86.99s Collecting debug information to assist test failure triage
+    t =    86.99s     Requesting snapshot of accessibility hierarchy for app with pid 19741
+    t =    87.47s Get all elements bound by index for: Descendants matching type Switch
+RESULT Settings has the switch: false []
+    t =    87.59s Checking existence of `Switch (First Match)`
+    t =    87.71s Open app.btcterminal.mine
+    t =    87.71s     Activate app.btcterminal.mine
+    t =    91.39s         Wait for app.btcterminal.mine to idle
+    t =    95.40s Checking existence of `"Hear it once" StaticText`
+    t =    95.56s Waiting 8.0s for "Allowed." StaticText to exist
+    t =    96.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Allowed." StaticText`
+    t =    96.57s         Checking existence of `"Allowed." StaticText`
+    t =    96.77s         Capturing element debug description
+    t =    97.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Allowed." StaticText`
+    t =    97.57s         Checking existence of `"Allowed." StaticText`
+    t =    97.77s         Capturing element debug description
+    t =    98.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Allowed." StaticText`
+    t =    98.62s         Checking existence of `"Allowed." StaticText`
+    t =    98.81s         Capturing element debug description
+    t =    99.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Allowed." StaticText`
+    t =    99.62s         Checking existence of `"Allowed." StaticText`
+    t =    99.77s         Capturing element debug description
+    t =   100.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Allowed." StaticText`
+    t =   100.62s         Checking existence of `"Allowed." StaticText`
+    t =   100.83s         Capturing element debug description
+    t =   101.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Allowed." StaticText`
+    t =   101.57s         Checking existence of `"Allowed." StaticText`
+    t =   101.74s         Capturing element debug description
+    t =   102.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Allowed." StaticText`
+    t =   102.59s         Checking existence of `"Allowed." StaticText`
+    t =   102.75s         Capturing element debug description
+    t =   103.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Allowed." StaticText`
+    t =   103.58s         Checking existence of `"Allowed." StaticText`
+    t =   103.74s         Capturing element debug description
+    t =   103.75s     Checking existence of `"Allowed." StaticText`
+    t =   103.88s Collecting debug information to assist test failure triage
+    t =   103.88s     Requesting snapshot of accessibility hierarchy for app with pid 17864
+    t =   104.15s Swipe up Target Application 'app.btcterminal.mine'
+    t =   104.15s     Wait for app.btcterminal.mine to idle
+    t =   104.15s     Find the Target Application 'app.btcterminal.mine'
+    t =   104.28s     Check for interrupting elements affecting "BTC Terminal" Application
+    t =   104.44s     Synthesize event
+    t =   104.91s     Wait for app.btcterminal.mine to idle
+    t =   107.04s Swipe down Target Application 'app.btcterminal.mine'
+    t =   107.04s     Wait for app.btcterminal.mine to idle
+    t =   107.05s     Find the Target Application 'app.btcterminal.mine'
+    t =   107.25s     Check for interrupting elements affecting "BTC Terminal" Application
+    t =   107.37s     Synthesize event
+    t =   107.83s     Wait for app.btcterminal.mine to idle
+RESULT alarms allowed: false
+    t =   109.58s Tear Down
+Test Case '-[TerminalTests.TerminalTests test_8_night]' passed (110.020 seconds).
+Test Case '-[TerminalTests.TerminalTests test_8_trade]' started.
+    t =     0.00s Start Test at 2026-12-31 11:21:59.925
+    t =     0.09s Set Up
+    t =     0.10s Open app.btcterminal.mine
+    t =     0.10s     Launch app.btcterminal.mine
+    t =     0.10s         Terminate app.btcterminal.mine:17864
+2026-12-31 11:22:01.386 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:22:01.388 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.46s         Setting up automation session
+    t =    10.11s         Wait for app.btcterminal.mine to idle
+    t =    13.12s Waiting 40.0s for StaticText (First Match) to exist
+    t =    14.22s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    14.22s         Checking existence of `StaticText (First Match)`
+    t =    15.83s Ignoring failure to get hierarchy for remote element in process 21183 (Error getting main window kAXErrorServerNotFound)
+    t =    15.84s         Capturing element debug description
+    t =    16.13s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    16.13s         Checking existence of `StaticText (First Match)`
+    t =    17.44s Ignoring failure to get hierarchy for remote element in process 21183 (Error getting main window kAXErrorServerNotFound)
+    t =    17.44s         Capturing element debug description
+    t =    18.13s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    18.13s         Checking existence of `StaticText (First Match)`
+    t =    18.29s Ignoring failure to get hierarchy for remote element in process 21183 (Error getting main window kAXErrorServerNotFound)
+    t =    18.30s         Capturing element debug description
+    t =    19.14s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    19.14s         Checking existence of `StaticText (First Match)`
+    t =    19.66s         Capturing element debug description
+    t =    20.13s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    20.13s         Checking existence of `StaticText (First Match)`
+    t =    20.65s         Capturing element debug description
+    t =    21.18s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    21.18s         Checking existence of `StaticText (First Match)`
+    t =    21.50s Waiting 40.0s for StaticText (First Match) to exist
+    t =    22.56s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    22.57s         Checking existence of `StaticText (First Match)`
+    t =    23.83s Tap "Live trade" Button
+    t =    23.84s     Wait for app.btcterminal.mine to idle
+    t =    23.84s     Find the "Live trade" Button
+    t =    24.03s     Check for interrupting elements affecting "Live trade" Button
+    t =    24.13s     Synthesize event
+    t =    24.48s     Wait for app.btcterminal.mine to idle
+    t =    25.33s Waiting 15.0s for StaticText (First Match) to exist
+    t =    26.33s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    26.33s         Checking existence of `StaticText (First Match)`
+    t =    26.55s Waiting 2.0s for "Allow" Button to exist
+    t =    27.56s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =    27.57s         Checking existence of `"Allow" Button`
+    t =    27.66s         Capturing element debug description
+    t =    28.56s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =    28.56s         Checking existence of `"Allow" Button`
+    t =    28.67s         Capturing element debug description
+    t =    28.67s     Checking existence of `"Allow" Button`
+    t =    28.77s Collecting debug information to assist test failure triage
+    t =    28.77s     Requesting snapshot of accessibility hierarchy for app with pid 3429
+    t =    28.86s Pressing Home button
+    t =    32.91s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    32.91s     Wait for com.apple.springboard to idle
+    t =    32.92s     Find the Application 'com.apple.springboard'
+    t =    33.53s     Check for interrupting elements affecting " " Application
+    t =    33.66s     Synthesize event
+    t =    33.69s         Find the Application 'com.apple.springboard'
+    t =    33.79s         Find the Application 'com.apple.springboard'
+    t =    33.90s         Find the Application 'com.apple.springboard'
+    t =    35.51s     Wait for com.apple.springboard to idle
+    t =    38.00s Pressing Home button
+    t =    39.55s Pressing lock button
+    t =    44.84s Pressing Home button
+    t =    49.71s Checking existence of `"Allow" Button`
+    t =    50.60s Tap "Allow" Button
+    t =    50.60s     Wait for com.apple.springboard to idle
+    t =    50.66s     Find the "Allow" Button
+    t =    50.99s     Check for interrupting elements affecting "swipe-action-button-identifier" Button
+    t =    51.33s     Synthesize event
+    t =    52.44s     Wait for com.apple.springboard to idle
+    t =    57.02s Pressing Home button
+    t =    58.20s Swipe up Application 'com.apple.springboard'
+    t =    58.20s     Wait for com.apple.springboard to idle
+    t =    60.06s     Find the Application 'com.apple.springboard'
+    t =    60.31s     Check for interrupting elements affecting " " Application
+    t =    60.54s     Synthesize event
+    t =    61.01s     Wait for com.apple.springboard to idle
+    t =    61.01s Tear Down
+Test Case '-[TerminalTests.TerminalTests test_8_trade]' passed (74.771 seconds).
+Test Case '-[TerminalTests.TerminalTests test_9_cockpit]' started.
+    t =     0.01s Start Test at 2026-12-31 11:23:14.705
+    t =     0.10s Set Up
+    t =     0.10s Open app.btcterminal.mine
+    t =     0.10s     Launch app.btcterminal.mine
+    t =     0.10s         Terminate app.btcterminal.mine:20941
+2026-12-31 11:23:17.510 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:23:17.510 xcodebuild[3825:16342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    14.12s         Setting up automation session
+    t =    15.58s         Wait for app.btcterminal.mine to idle
+    t =    21.93s Pressing Home button
+    t =    23.52s Pressing Home button
+    t =    26.27s Swipe left Application 'com.apple.springboard'
+    t =    26.27s     Wait for com.apple.springboard to idle
+    t =    26.28s     Find the Application 'com.apple.springboard'
+    t =    26.39s     Check for interrupting elements affecting " " Application
+    t =    26.49s     Synthesize event
+    t =    26.93s     Wait for com.apple.springboard to idle
+    t =    28.42s Press Application 'com.apple.springboard'[0.50, 0.72] for 2.2 seconds
+    t =    28.42s     Wait for com.apple.springboard to idle
+    t =    28.48s     Find the Application 'com.apple.springboard'
+    t =    28.58s     Check for interrupting elements affecting " " Application
+    t =    28.67s     Synthesize event
+    t =    28.68s         Find the Application 'com.apple.springboard'
+    t =    28.76s         Find the Application 'com.apple.springboard'
+    t =    28.83s         Find the Application 'com.apple.springboard'
+    t =    31.37s     Wait for com.apple.springboard to idle
+    t =    32.65s Waiting 2.0s for "Edit" Button to exist
+    t =    33.67s     Checking `Expect predicate `existsNoRetry == 1` for object "Edit" Button`
+    t =    33.67s         Checking existence of `"Edit" Button`
+    t =    33.80s Find the "Edit" Button
+    t =    34.02s Tap "Edit" Button
+    t =    34.02s     Wait for com.apple.springboard to idle
+    t =    34.02s     Find the "Edit" Button
+    t =    34.04s     Check for interrupting elements affecting "Edit" Button
+    t =    34.10s     Synthesize event
+    t =    36.21s     Wait for com.apple.springboard to idle
+    t =    37.89s Waiting 2.0s for "Add Widget" Button to exist
+    t =    38.96s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Widget" Button`
+    t =    38.96s         Checking existence of `"Add Widget" Button`
+    t =    39.42s Find the "Add Widget" Button
+    t =    39.64s Tap "Add Widget" Button
+    t =    39.64s     Wait for com.apple.springboard to idle
+    t =    39.64s     Find the "Add Widget" Button
+    t =    39.83s     Check for interrupting elements affecting "Add Widget" Button
+    t =    39.92s     Synthesize event
+    t =    40.90s     Wait for com.apple.springboard to idle
+    t =    43.25s Waiting 6.0s for SearchField (First Match) to exist
+    t =    44.29s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =    44.29s         Checking existence of `SearchField (First Match)`
+    t =    44.51s Tap SearchField (First Match)
+    t =    44.51s     Wait for com.apple.springboard to idle
+    t =    44.51s     Find the SearchField (First Match)
+    t =    44.68s     Check for interrupting elements affecting "Search Widgets" SearchField
+    t =    44.84s     Synthesize event
+    t =    45.88s     Wait for com.apple.springboard to idle
+    t =    46.38s Type 'BTC' into "Search Widgets" SearchField
+    t =    46.38s     Wait for com.apple.springboard to idle
+    t =    46.41s     Find the "Search Widgets" SearchField
+    t =    46.72s     Check for interrupting elements affecting "Search Widgets" SearchField
+    t =    46.92s     Synthesize event
+    t =    47.22s     Wait for com.apple.springboard to idle
+    t =    49.23s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH "BTC Terminal" AND elementType != 1'
+    t =    49.44s Find the Any (Element at index 2)
+    t =    49.71s Find the Any (Element at index 1)
+    t =    49.99s Find the "BTC Terminal" Cell
+    t =    50.20s Tap "BTC Terminal" Cell
+    t =    50.20s     Wait for com.apple.springboard to idle
+    t =    50.20s     Find the "BTC Terminal" Cell
+    t =    50.40s     Check for interrupting elements affecting "BTC Terminal" Cell
+    t =    50.59s     Synthesize event
+    t =    52.38s     Wait for com.apple.springboard to idle
+    t =    55.91s Find the "Cockpit" StaticText
+    t =    56.74s Get all elements bound by index for: Elements matching predicate 'label CONTAINS "Add Widget"'
+    t =    56.91s Find the Button (Element at index 0)
+    t =    57.06s Tap " Add Widget" Button
+    t =    57.06s     Wait for com.apple.springboard to idle
+    t =    57.06s     Find the " Add Widget" Button
+    t =    57.20s     Check for interrupting elements affecting " Add Widget" Button
+    t =    57.35s     Synthesize event
+    t =    59.04s     Wait for com.apple.springboard to idle
+    t =    63.33s Pressing Home button
+RESULT cockpit: added
+    t =    70.17s Tap Application 'com.apple.springboard'[0.83, 0.59]
+    t =    70.17s     Wait for com.apple.springboard to idle
+    t =    70.18s     Find the Application 'com.apple.springboard'
+    t =    70.35s     Check for interrupting elements affecting " " Application
+    t =    70.52s     Synthesize event
+    t =    70.53s         Find the Application 'com.apple.springboard'
+    t =    70.64s         Find the Application 'com.apple.springboard'
+    t =    70.83s         Find the Application 'com.apple.springboard'
+    t =    71.33s     Wait for com.apple.springboard to idle
+RESULT cockpit: stays on the home screen: true
+    t =    77.65s Tap Application 'com.apple.springboard'[0.20, 0.69]
+    t =    77.65s     Wait for com.apple.springboard to idle
+    t =    77.65s     Find the Application 'com.apple.springboard'
+    t =    77.80s     Check for interrupting elements affecting " " Application
+    t =    77.92s     Synthesize event
+    t =    77.94s         Find the Application 'com.apple.springboard'
+    t =    78.03s         Find the Application 'com.apple.springboard'
+    t =    78.13s         Find the Application 'com.apple.springboard'
+    t =    78.52s     Wait for com.apple.springboard to idle
+    t =    80.55s Wait for app.btcterminal.mine to become Running Foreground
+RESULT cockpit: Buy list opens the app: true
+    t =    83.87s Tear Down
+Test Case '-[TerminalTests.TerminalTests test_9_cockpit]' passed (84.456 seconds).
+Test Suite 'TerminalTests' passed at 2026-12-31 11:24:39.155.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 971.114 (971.151) seconds
+Test Suite 'TerminalTests.xctest' passed at 2026-12-31 11:24:39.160.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 971.114 (971.156) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 11:24:39.161.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 971.114 (971.169) seconds
+2026-12-31 11:24:42.245 xcodebuild[3825:16342] [MT] IDETestOperationsObserverDebug: 1026.852 elapsed -- Testing started completed.
+2026-12-31 11:24:42.245 xcodebuild[3825:16342] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 11:24:42.245 xcodebuild[3825:16342] [MT] IDETestOperationsObserverDebug: 1026.852 sec, +1026.852 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/iphone-apps/iphone-apps/ds/Logs/Test/Test-BTCTerminal-2026.12.31_11-05-40-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

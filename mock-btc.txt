@@ -1,0 +1,650 @@
+GET /healthz GET /healthz HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET / GET / HTTP/1.1
+POST /api/echo POST /api/echo HTTP/1.1
+GET /t.css GET /t.css HTTP/1.1
+GET /x3.js GET /x3.js HTTP/1.1
+POST /api/unlock POST /api/unlock HTTP/1.1
+GET /x7.js GET /x7.js HTTP/1.1
+GET /api/locked GET /api/locked HTTP/1.1
+GET /x5.js GET /x5.js HTTP/1.1
+GET /x10.js GET /x10.js HTTP/1.1
+GET /api/missing GET /api/missing HTTP/1.1
+GET /x2.js GET /x2.js HTTP/1.1
+GET /x1.js GET /x1.js HTTP/1.1
+GET /x4.js GET /x4.js HTTP/1.1
+GET /x8.js GET /x8.js HTTP/1.1
+GET /x9.js GET /x9.js HTTP/1.1
+GET /t.js GET /t.js HTTP/1.1
+GET /x0.js GET /x0.js HTTP/1.1
+GET /x6.js GET /x6.js HTTP/1.1
+GET /x11.js GET /x11.js HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/slow GET /api/slow HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /healthz GET /healthz HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+POST /api/echo POST /api/echo HTTP/1.1
+POST /api/unlock POST /api/unlock HTTP/1.1
+GET /api/locked GET /api/locked HTTP/1.1
+GET /api/missing GET /api/missing HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/slow GET /api/slow HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /healthz GET /healthz HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+POST /api/echo POST /api/echo HTTP/1.1
+POST /api/unlock POST /api/unlock HTTP/1.1
+GET /api/locked GET /api/locked HTTP/1.1
+GET /api/missing GET /api/missing HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/slow GET /api/slow HTTP/1.1
+----------------------------------------
+Exception occurred during processing of request from ('100.66.0.1', 53823)
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+GET /api/status GET /api/status HTTP/1.1
+GET /healthz GET /healthz HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+POST /api/echo POST /api/echo HTTP/1.1
+POST /api/unlock POST /api/unlock HTTP/1.1
+GET /api/locked GET /api/locked HTTP/1.1
+GET /api/missing GET /api/missing HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/slow GET /api/slow HTTP/1.1
+GET /healthz GET /healthz HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /healthz GET /healthz HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+POST /api/echo POST /api/echo HTTP/1.1
+POST /api/unlock POST /api/unlock HTTP/1.1
+GET /api/locked GET /api/locked HTTP/1.1
+GET /api/missing GET /api/missing HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/slow GET /api/slow HTTP/1.1
+GET /api/widget?what=list GET /api/widget?what=list HTTP/1.1
+GET /api/widget?what=btc GET /api/widget?what=btc HTTP/1.1
+GET /api/now GET /api/now HTTP/1.1
+GET /api/widget?what=coins GET /api/widget?what=coins HTTP/1.1
+GET /api/widget?what=coin&k=binance%3Aspot%3ABTCUSDT GET /api/widget?what=coin&k=binance%3Aspot%3ABTCUSDT HTTP/1.1
+POST /api/widget POST /api/widget HTTP/1.1
+POST /api/widget POST /api/widget HTTP/1.1
+POST /api/widget POST /api/widget HTTP/1.1
+POST /api/widget POST /api/widget HTTP/1.1
+POST /api/widget POST /api/widget HTTP/1.1
+POST /api/widget POST /api/widget HTTP/1.1
+GET /healthz GET /healthz HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+POST /api/echo POST /api/echo HTTP/1.1
+POST /api/unlock POST /api/unlock HTTP/1.1
+GET /api/locked GET /api/locked HTTP/1.1
+GET /api/missing GET /api/missing HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/slow GET /api/slow HTTP/1.1
+GET /healthz GET /healthz HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+POST /api/echo POST /api/echo HTTP/1.1
+POST /api/unlock POST /api/unlock HTTP/1.1
+GET /api/locked GET /api/locked HTTP/1.1
+GET /api/missing GET /api/missing HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/slow GET /api/slow HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /healthz GET /healthz HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+POST /api/echo POST /api/echo HTTP/1.1
+POST /api/unlock POST /api/unlock HTTP/1.1
+GET /api/locked GET /api/locked HTTP/1.1
+GET /api/missing GET /api/missing HTTP/1.1
+GET /api/slow GET /api/slow HTTP/1.1
+----------------------------------------
+Exception occurred during processing of request from ('100.66.0.1', 56909)
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+GET /healthz GET /healthz HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+POST /api/echo POST /api/echo HTTP/1.1
+POST /api/unlock POST /api/unlock HTTP/1.1
+GET /api/locked GET /api/locked HTTP/1.1
+GET /api/missing GET /api/missing HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/slow GET /api/slow HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /healthz GET /healthz HTTP/1.1
+GET /api/now GET /api/now HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+POST /api/echo POST /api/echo HTTP/1.1
+POST /api/unlock POST /api/unlock HTTP/1.1
+GET /api/now GET /api/now HTTP/1.1
+GET /api/locked GET /api/locked HTTP/1.1
+GET /api/missing GET /api/missing HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/slow GET /api/slow HTTP/1.1
+GET /api/now GET /api/now HTTP/1.1
+GET /api/now GET /api/now HTTP/1.1
+GET /healthz GET /healthz HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/now GET /api/now HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+POST /api/echo POST /api/echo HTTP/1.1
+POST /api/unlock POST /api/unlock HTTP/1.1
+GET /api/locked GET /api/locked HTTP/1.1
+GET /api/missing GET /api/missing HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/slow GET /api/slow HTTP/1.1
+----------------------------------------
+Exception occurred during processing of request from ('100.66.0.1', 58040)
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/runner/work/iphone-apps/iphone-apps/ci/btc/mock.py", line 44, in do_GET
+    if p == '/api/slow': time.sleep(5); return self.out(200, {})
+                                               ~~~~~~~~^^^^^^^^^
+  File "/Users/runner/work/iphone-apps/iphone-apps/ci/btc/mock.py", line 22, in out
+    self.end_headers(); self.wfile.write(b)
+                        ~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+GET /healthz GET /healthz HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+POST /api/echo POST /api/echo HTTP/1.1
+POST /api/unlock POST /api/unlock HTTP/1.1
+GET /api/locked GET /api/locked HTTP/1.1
+GET /api/missing GET /api/missing HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/slow GET /api/slow HTTP/1.1
+GET /api/night GET /api/night HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /healthz GET /healthz HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+POST /api/echo POST /api/echo HTTP/1.1
+POST /api/unlock POST /api/unlock HTTP/1.1
+GET /api/locked GET /api/locked HTTP/1.1
+GET /api/missing GET /api/missing HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/slow GET /api/slow HTTP/1.1
+GET /api/night/now?v=2.0&how=page GET /api/night/now?v=2.0&how=page HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /healthz GET /healthz HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+POST /api/echo POST /api/echo HTTP/1.1
+POST /api/unlock POST /api/unlock HTTP/1.1
+GET /api/locked GET /api/locked HTTP/1.1
+GET /api/missing GET /api/missing HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/widget?what=list GET /api/widget?what=list HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/slow GET /api/slow HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/now GET /api/now HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+GET /api/hello GET /api/hello HTTP/1.1
+NIGHT {'on': False}
+POST /api/night POST /api/night HTTP/1.1
+GET /api/now GET /api/now HTTP/1.1
+GET /api/status GET /api/status HTTP/1.1
+GET /api/night/now?v=2.0&how=app GET /api/night/now?v=2.0&how=app HTTP/1.1
