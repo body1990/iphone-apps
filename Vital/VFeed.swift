@@ -89,7 +89,8 @@ actor VHome {
         if let (g, d) = last, Date().timeIntervalSince(d) < 4, g.trouble == nil { return g }
         if let r = running { return await r.value }
         let t = Task { await self.fetch() }
-        running = t; let g = await t.value; running = nil; last = (g, Date())
+        running = t; let g = await t.value
+        if running == t { running = nil; last = (g, Date()) }                                   // else a medicine was ticked meanwhile: this answer is old
         return g
     }
 
@@ -113,7 +114,7 @@ actor VHome {
     func taken(_ id: Int, _ day: String, _ time: String) async -> Bool {
         let b = try? JSONSerialization.data(withJSONObject: ["id": id, "day": day, "time": time, "state": "taken", "at": Int(Date().timeIntervalSince1970)] as [String: Any])
         guard let b, let r = signed("POST", "/api/widget/take", b), let (_, a) = try? await net.data(for: r) else { return false }
-        last = nil
+        last = nil; running = nil
         return (a as? HTTPURLResponse)?.statusCode == 200
     }
 }

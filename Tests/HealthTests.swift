@@ -15,8 +15,11 @@ import XCTest
             let all = app.descendants(matching: .any)["UIA.Health.AuthSheet.AllCategoryButton"], turn = app.staticTexts["Turn On All"]
             guard all.waitForExistence(timeout: n == 0 ? 40 : 6) || turn.exists else { if n == 0 { shot("no-question"); print(app.debugDescription) }; return }
             (all.exists ? all : turn).tap(); shot("health-question-\(n)")
-            let ok = app.descendants(matching: .any)["UIA.Health.AuthSheet.DoneButton"]
-            (ok.exists ? ok : app.buttons["Allow"]).tap(); sleep(2)
+            // since iOS 27 the buttons stand below the long list
+            let ok = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == 'UIA.Health.AuthSheet.DoneButton' OR (elementType == 9 AND label == 'Allow')")).firstMatch
+            var i = 0; while !(ok.exists && ok.isHittable) && i < 14 { app.swipeUp(velocity: .fast); i += 1 }
+            if !ok.exists { print("RESULT health question:", app.buttons.allElementsBoundByIndex.map { "\($0.label)|\($0.identifier)" }.joined(separator: "; ")); shot("health-question-end-\(n)") }
+            ok.tap(); sleep(2)
         }
     }
 
@@ -108,9 +111,9 @@ import XCTest
             if i == 0 {
                 say("asks for permission: \(key("4821") != nil)")
                 _ = ask("/test/allow"); app.activate(); sleep(3); XCUIDevice.shared.press(.home); sleep(9); shot("33-allowed"); say("has its numbers: \(key("Lights out") != nil)")
-                if let e = key("Testamol") { let a = Date(); e.tap(); var n = 0; while (ask("/test/ticked")["n"] as? Int ?? 0) == 0 && n < 20 { usleep(500_000); n += 1 }; say("ticked: \(ask("/test/ticked")["n"] ?? 0) after \(Date().timeIntervalSince(a)) s"); sleep(5); shot("34-ticked"); say("shows it: \(key("Testamol")?.label ?? "nothing")") } else { say("no medicine to tick") }
+                if let e = key("Testamol") { let a = Date(); e.tap(); var n = 0; while (ask("/test/ticked")["n"] as? Int ?? 0) == 0 && n < 20 { usleep(500_000); n += 1 }; say("ticked: \(ask("/test/ticked")["n"] ?? 0) after \(Date().timeIntervalSince(a)) s"); for s in [5, 10, 20] { sleep(UInt32(s)); shot("34-ticked-\(s)") } } else { say("no medicine to tick") }
             }
         }
-        if let e = key("Everything") ?? key("Lights out") { e.tap(); sleep(4); say("a tap opens the app: \(app.state == .runningForeground)"); shot("35-opened") }
+        if let e = key("Lights out") ?? key("1 of 2 taken") ?? key("Medicines") { e.tap(); sleep(4); say("a tap opens the app: \(app.state == .runningForeground)"); shot("35-opened") }
     }
 }
