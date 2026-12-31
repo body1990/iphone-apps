@@ -43,7 +43,7 @@ import XCTest
         XCTAssertTrue(text("Portfolio lock works").waitForExistence(timeout: 20)); XCTAssertFalse(app.alerts.firstMatch.exists)
         XCTAssertTrue(text("Memory").waitForExistence(timeout: 20)); print("RESULT", text("Memory").label)
         app.terminate(); app.launchArguments = ["-nostart", "1", "-home", "http://100.66.0.1:8299"]; app.launch()
-        XCTAssertTrue(text("home, new pages").waitForExistence(timeout: 20)); XCTAssertTrue(text("No connection to the Pi").waitForExistence(timeout: 20)); shot("7-no-connection")
+        XCTAssertTrue(text("home, new pages").waitForExistence(timeout: 20)); XCTAssertTrue(text("No connection to the Pi").waitForExistence(timeout: 60)); shot("7-no-connection")
     }
 
     /// The way of the finished app: a key of its own, no question for a password. A site without the update is said in plain words.

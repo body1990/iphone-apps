@@ -6,10 +6,13 @@ import WidgetKit
 // New in 2.0: the Cockpit, a whole page of the home screen, and the running trade on the Lock Screen, in the Dynamic Island and on the Watch.
 
 /// Turns the night alarm on and off, without opening the app.
-struct NightSwitch: SetValueIntent {
+/// A widget does not hand the new value over (only a control does), so the switch carries it.
+struct NightSwitch: AppIntent {
     static let title: LocalizedStringResource = "Night alarm"
     static let isDiscoverable = false
     @Parameter(title: "On") var value: Bool
+    init() { value = true }
+    init(_ on: Bool) { value = on }
     func perform() async throws -> some IntentResult { await WidgetPi.night(["on": value]); UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "again"); return .result() }
 }
 
@@ -40,7 +43,7 @@ struct CockpitFace: View {
     @Environment(\.widgetRenderingMode) private var mode
     var body: some View {
         CockpitBoard(got: m.got, now: m.date, flat: mode != .fullColor, taps: CockpitTaps(again: { l in AnyView(Button(intent: AskAgain()) { l }.buttonStyle(.plain)) },
-            night: { on in AnyView(Toggle(isOn: on, intent: NightSwitch()) { Text("Night alarm") }.toggleStyle(NightToggle())) }))
+            night: { on in AnyView(Toggle(isOn: on, intent: NightSwitch(!on)) { Text("Night alarm") }.toggleStyle(NightToggle())) }))
             .environment(\.colorScheme, .dark).widgetURL(WLink.page("start"))
             .containerBackground(for: .widget) { LinearGradient(colors: [Hue.c(0x0D1521), Hue.c(0x080C13)], startPoint: .top, endPoint: .bottom) }
     }
