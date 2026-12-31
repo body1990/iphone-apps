@@ -27,7 +27,7 @@ def numbers():
     return {'day': day, 'score': 84, 'exact': 84.2, 'hist': [[739000 + 7 * i, 68 + .3 * i, 70 + .3 * i, 60 + .3 * i, 75, None if i < 5 else 66, 71] for i in range(53)], 'camp': {'gain': 3.6, 'title': 'More easy minutes'}, 'hr': [[m, 56 + m // 5 % 23] for m in range(0, int(h * 60), 5)],
             'steps': [300 + 90 * (i % 5) if 6 < i <= h else 0 for i in range(24)], 'total': 5210, 'goal': 8000, 'sport': [], 'night': {'day': day, 'hours': 7.1, 'segs': segs}, 'rhr': 56.0, 'hrv': 52.0, 'vo2': 43.9, 'vo2goal': 48.0, 'kg': 78.0, 'resp': 15.0,
             'age': {'age': 36.4, 'diff': -4.6}, 'ready': {'value': 74, 'key': 'moderate', 'sport': 'Strength, whole body'}, 'bed': {'up': 6.9, 'off': -.65},
-            'meds': [{'id': i, 'time': t, 'name': x, 'state': 'taken' if (i, t) in done else ''} for i, t, x in ((1, due, 'Testamol'), (2, '23:59', 'Vitamin'))], 'synced': int(time.time())}
+            'meds': [{'id': i, 'time': t, 'name': x, 'state': 'taken' if (i, t) in done else ''} for i, t, x in ((1, due, 'Testamol'), (3, due, 'Testavit'), (2, '23:59', 'Vitamin'))], 'synced': int(time.time())}
 
 
 class S(BaseHTTPRequestHandler):

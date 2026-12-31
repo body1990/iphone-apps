@@ -20,7 +20,7 @@ import XCTest
             guard all.waitForExistence(timeout: 6) || turn.exists else { if n == 0 { shot("no-question"); print(app.debugDescription) }; return }
             (all.exists ? all : turn).tap(); shot("health-question-\(n)")
             // since iOS 27 the buttons stand below the long list
-            let ok = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == 'UIA.Health.AuthSheet.DoneButton' OR (elementType == 9 AND label == 'Allow')")).firstMatch
+            let ok = app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN {'UIA.Health.AuthSheet.DoneButton', 'UIA.Health.Allow.Button'} OR (elementType == 9 AND label == 'Allow')")).firstMatch
             var i = 0; while !(ok.exists && ok.isHittable) && i < 14 { app.swipeUp(velocity: .fast); i += 1 }
             if !ok.exists { print("RESULT health question:", app.buttons.allElementsBoundByIndex.map { "\($0.label)|\($0.identifier)" }.joined(separator: "; ")); shot("health-question-end-\(n)") }
             ok.tap(); sleep(2)
@@ -99,6 +99,12 @@ import XCTest
         func say(_ t: String) { print("RESULT home screen:", t) }
         func key(_ t: String) -> XCUIElement? { board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", t)).allElementsBoundByIndex.last { $0.isHittable } }
         func press(_ n: String) -> Bool { for q in [board.buttons, board.menuItems, board.staticTexts] { let e = q[n].firstMatch; if e.waitForExistence(timeout: 3), e.isHittable { e.tap(); sleep(1); return true } }; say("not found: \(n)"); return false }
+        func tick(_ name: String, _ picture: String) {
+            guard let e = key(name) else { say("no \(name) to tick"); return }
+            let was = ask("/test/ticked")["n"] as? Int ?? 0, a = Date(); e.tap(); usleep(700_000); shot(picture + "-at-once")
+            var n = 0; while (ask("/test/ticked")["n"] as? Int ?? 0) == was && n < 20 { usleep(500_000); n += 1 }
+            say("ticked \(name): \(was) -> \(ask("/test/ticked")["n"] ?? 0) after \(Date().timeIntervalSince(a)) s"); sleep(6); shot(picture + "-later")
+        }
         app.launchArguments = ["-home", "http://100.66.0.1:8200"]; app.launch(); sleep(4)
         for (i, kind) in ["Everything", "Pill box"].enumerated() {
             XCUIDevice.shared.press(.home); sleep(1); XCUIDevice.shared.press(.home); sleep(2); board.swipeLeft(); sleep(1)
@@ -115,9 +121,14 @@ import XCTest
             if i == 0 {
                 say("asks for permission: \(key("4821") != nil)")
                 _ = ask("/test/allow"); app.activate(); sleep(3); XCUIDevice.shared.press(.home); sleep(9); shot("33-allowed"); say("has its numbers: \(key("Lights out") != nil)")
-                if let e = key("Testamol") { let a = Date(); e.tap(); var n = 0; while (ask("/test/ticked")["n"] as? Int ?? 0) == 0 && n < 20 { usleep(500_000); n += 1 }; say("ticked: \(ask("/test/ticked")["n"] ?? 0) after \(Date().timeIntervalSince(a)) s"); n = 0; while key("Testamol")?.label.hasSuffix(", taken") != true && n < 60 { sleep(1); n += 1 }; say("shows it: \(key("Testamol")?.label ?? "nothing") after \(Date().timeIntervalSince(a)) s"); shot("34-ticked") } else { say("no medicine to tick") }
+                tick("Testamol", "34-ticked")
+            } else {
+                tick("Testavit", "36-ticked")
+                // the count beside it only changes with a new picture
+                let a = Date(); while key("2 of 3 taken") == nil && Date().timeIntervalSince(a) < 60 { sleep(1) }
+                say("new count \(key("2 of 3 taken") == nil ? "NOT " : "")there after \(Int(Date().timeIntervalSince(a))) s"); shot("37-count")
             }
         }
-        if let e = key("Lights out") ?? key("1 of 2 taken") ?? key("Medicines") { e.tap(); sleep(4); say("a tap opens the app: \(app.state == .runningForeground)"); shot("35-opened") }
+        if let e = key("Lights out") ?? key("Medicines") { e.tap(); sleep(4); say("a tap opens the app: \(app.state == .runningForeground)"); shot("35-opened") }
     }
 }

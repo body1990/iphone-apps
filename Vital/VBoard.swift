@@ -40,8 +40,8 @@ struct VBack: View {
 struct VBoard: View {
     let kind: VKind, got: VGot
     var now = Date()
-    /// Puts a button around something that can be ticked. Without it a tap opens the app.
-    var press: ((VPill, AnyView) -> AnyView)? = nil
+    /// Makes a medicine something to tick. It gets both faces, open and taken. Without it a tap opens the app.
+    var press: ((VPill, @escaping (Bool) -> AnyView) -> AnyView)? = nil
     @Environment(\.colorScheme) private var scheme
     private var ink: Ink { Ink(dark: scheme == .dark) }
 
@@ -223,12 +223,15 @@ struct VBoard: View {
         return p.state.isEmpty && f.today(now) && t.count == 2 && t[0] + t[1] / 60 <= VDay.hour(now) + 2
     }
     private func pill(_ p: VPill, _ f: VFeed, _ size: CGFloat) -> some View {
-        let on = due(p, f), v = VStack(spacing: 3) {
-            Image(systemName: p.done ? "checkmark" : p.state == "skipped" ? "minus" : "pills.fill").font(.system(size: size * 0.45, weight: .bold)).foregroundStyle(p.done ? ink.card.c : on ? ink.card.c : ink.accent.c)
-                .frame(width: size, height: size).background(p.done ? ink.good.c : on ? ink.accent.c : ink.accent.a(0.16), in: RoundedRectangle(cornerRadius: size * 0.35, style: .continuous))
+        let on = due(p, f)
+        return on ? press?(p) { AnyView(pillFace(p, $0, on, size)) } ?? AnyView(pillFace(p, p.done, on, size)) : AnyView(pillFace(p, p.done, on, size))
+    }
+    private func pillFace(_ p: VPill, _ done: Bool, _ on: Bool, _ size: CGFloat) -> some View {
+        VStack(spacing: 3) {
+            Image(systemName: done ? "checkmark" : p.state == "skipped" ? "minus" : "pills.fill").font(.system(size: size * 0.45, weight: .bold)).foregroundStyle(done || on ? ink.card.c : ink.accent.c)
+                .frame(width: size, height: size).background(done ? ink.good.c : on ? ink.accent.c : ink.accent.a(0.16), in: RoundedRectangle(cornerRadius: size * 0.35, style: .continuous))
             Text(p.time).font(.system(size: 13.5, weight: .bold)).foregroundStyle(ink.ink.c); Text(p.name).font(.system(size: 11, weight: .medium)).foregroundStyle(ink.ink2.c).lineLimit(1)
-        }.frame(maxWidth: .infinity).accessibilityElement(children: .ignore).accessibilityLabel("\(p.name) \(p.time), \(p.done ? "taken" : on ? "tick as taken" : "later")")
-        return on ? press?(p, AnyView(v)) ?? AnyView(v) : AnyView(v)
+        }.frame(maxWidth: .infinity).accessibilityElement(children: .ignore).accessibilityLabel("\(p.name) \(p.time), \(done ? "taken" : on ? "tick as taken" : "later")")
     }
     /// What is next comes first; what is long done falls out when there is no room.
     private func row(_ f: VFeed, _ n: Int) -> [VPill] { if f.meds.count <= n { return f.meds }; let open = f.meds.firstIndex { $0.state.isEmpty } ?? f.meds.count - n; return Array(f.meds[max(0, min(open, f.meds.count - n))...].prefix(n)) }

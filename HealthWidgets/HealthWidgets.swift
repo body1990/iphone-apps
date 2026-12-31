@@ -48,11 +48,16 @@ struct VFace: View {
     let m: VMoment, kind: VKind
     @Environment(\.colorScheme) private var scheme
     var body: some View {
-        VBoard(kind: kind, got: m.got, now: m.date, press: { p, v in AnyView(Button(intent: TickIntent(p, m.got.feed?.day ?? "", kind.rawValue)) { v }.buttonStyle(.plain)) })
+        VBoard(kind: kind, got: m.got, now: m.date, press: { p, face in AnyView(Toggle(isOn: p.done, intent: TickIntent(p, m.got.feed?.day ?? "", kind.rawValue)) { EmptyView() }.toggleStyle(TickStyle(face: face))) })
             .privacySensitive()
             .widgetURL(URL(string: "myhealth://open/" + (m.got.code != nil ? "widgets" : kind.page)))
             .containerBackground(for: .widget) { VBack(kind: kind, ink: Ink(dark: scheme == .dark)) }
     }
+}
+/// iOS keeps both faces of a switch and shows the other one at the tap, long before the Pi has answered. If the tick did not arrive, the next picture takes it back.
+struct TickStyle: ToggleStyle {
+    let face: (Bool) -> AnyView
+    func makeBody(configuration: Configuration) -> some View { face(configuration.isOn) }
 }
 private func face(_ k: VKind, _ f: [WidgetFamily]) -> some WidgetConfiguration {
     StaticConfiguration(kind: "health." + k.rawValue, provider: VProvider(kind: k)) { VFace(m: $0, kind: k) }.configurationDisplayName(k.title).description(k.say).supportedFamilies(f).contentMarginsDisabled()
