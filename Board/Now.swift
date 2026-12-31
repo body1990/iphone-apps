@@ -4,27 +4,27 @@ import SwiftUI
 // The one answer of the site: what to do now, Bitcoin, eight coins, the night alarm, the running trades. For the start screen, the
 // Cockpit, the alarm and the live trades.
 
-struct NowHead: Codable, Hashable { var kind: String, t: String, b: String, ar: String?, arB: String?, page: String?, go: String?, k: String? }
-struct NowBtc: Codable, Hashable { var p: Double, d: Double, k: Double? }
+struct NowHead: Codable, Hashable { var kind: String, t: String, b: String, ar: String? = nil, arB: String? = nil, page: String? = nil, go: String? = nil, k: String? = nil }
+struct NowBtc: Codable, Hashable { var p: Double, d: Double, k: Double? = nil }
 struct NowTile: Codable, Hashable, Identifiable { var s: String, k: String, p: Double, d: Double; var id: String { k } }
-struct NowNight: Codable, Hashable { var on: Bool, rings: Bool?, odds: String, n: Int?, of: Int? }
-struct NowFilm: Codable, Hashable { var date: String, rang: Int, sold: Int, t: String?, new: Bool? }
+struct NowNight: Codable, Hashable { var on: Bool, rings: Bool? = nil, odds: String, n: Int? = nil, of: Int? = nil }
+struct NowFilm: Codable, Hashable { var date: String, rang: Int, sold: Int, t: String? = nil, new: Bool? = nil }
 /// A running trade, or one that was just sold. `line` goes from 0 (top) to 1000.
 struct NowTrade: Codable, Hashable, Identifiable {
-    var id: String, s: String, name: String, t: Double, sell: Double, px: Double, pct: Double, way: Int, text: String, line: [Int], yb: Int, ys: Int, end: String?, endT: Double?
+    var id: String, s: String, name: String, t: Double, sell: Double, px: Double, pct: Double, way: Int, text: String, line: [Int], yb: Int, ys: Int, end: String? = nil, endT: Double? = nil
     var over: Bool { !(end ?? "").isEmpty }
 }
 struct NowFeed: Codable {
-    var at: Double, v: String?, head: NowHead, btc: NowBtc, tiles: [NowTile]?, night: NowNight, live: [NowTrade]?, film: NowFilm?, buys: Int?, notes: [String]?, bars: [[Double]]?
+    var at: Double, v: String? = nil, head: NowHead, btc: NowBtc, tiles: [NowTile]? = nil, night: NowNight, live: [NowTrade]? = nil, film: NowFilm? = nil, buys: Int? = nil, notes: [String]? = nil, bars: [[Double]]? = nil
 }
-struct NowGot { var feed: NowFeed?, at = Date.distantPast, trouble: WGot.Trouble? }
+struct NowGot { var feed: NowFeed? = nil, at = Date.distantPast, trouble: WGot.Trouble? = nil }
 
 struct RingCoin: Codable, Hashable { var s: String, name: String, k: String, px: Double, drop: Double }
-struct Ring: Codable, Hashable { var id: String, kind: String, t: Double, title: String, text: String, coins: [RingCoin]?, n: Int? }
-struct NightNow: Codable { var at: Double, ring: Ring?, live: [NowTrade]? }
+struct Ring: Codable, Hashable { var id: String, kind: String, t: Double, title: String, text: String, coins: [RingCoin]? = nil, n: Int? = nil }
+struct NightNow: Codable { var at: Double, ring: Ring? = nil, live: [NowTrade]? = nil }
 struct NightState: Codable {
-    struct Test: Codable { var id: String, t: Double, heard: Double? }
-    var on: Bool, day: Bool, odds: String, canPush: Bool, auto: Double?, phone: Double?, test: Test?, crash: Bool?
+    struct Test: Codable { var id: String, t: Double, heard: Double? = nil }
+    var on: Bool, day: Bool, odds: String, canPush: Bool, auto: Double? = nil, phone: Double? = nil, test: Test? = nil, crash: Bool? = nil
 }
 
 extension WidgetPi {
