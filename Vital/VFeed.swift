@@ -22,6 +22,8 @@ struct VFeed: Codable, Hashable {
     var hr: [[Double]] = [], steps: [Double] = [], total: Double = 0, goal: Double = 8000, sport: [[Double]] = []
     var night: VNight? = nil, rhr: Double? = nil, hrv: Double? = nil, vo2: Double? = nil, vo2goal: Double? = nil, kg: Double? = nil, resp: Double? = nil
     var age: VAge? = nil, ready: VReady? = nil, bed: VBed? = nil, meds: [VPill] = [], synced: Double? = nil
+    /// Chosen on the page "Widgets": "dark", "light", or nothing = dark at night and when the iPhone is dark
+    var look: String? = nil
 
     /// Yesterday's pulse and steps are no part of today.
     func today(_ now: Date) -> Bool { day == VDay.name(now) }
@@ -38,6 +40,9 @@ struct VFeed: Codable, Hashable {
 enum VDay {
     private static let cal = Calendar(identifier: .gregorian)
     static func name(_ d: Date) -> String { let c = cal.dateComponents([.year, .month, .day], from: d); return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0) }
+    /// From 20:00 to 7:00 the widgets are dark by themselves.
+    static func night(_ d: Date) -> Bool { let h = cal.component(.hour, from: d); return h >= 20 || h < 7 }
+    static func turn(after d: Date) -> Date? { [7, 20].compactMap { cal.nextDate(after: d, matching: DateComponents(hour: $0, minute: 0), matchingPolicy: .nextTime) }.min() }
     static func hour(_ d: Date) -> Double { let c = cal.dateComponents([.hour, .minute], from: d); return Double(c.hour ?? 0) + Double(c.minute ?? 0) / 60 }
 }
 

@@ -14,6 +14,8 @@ struct RGB {
 /// The colours of the pages, in light and dark.
 struct Ink {
     let dark: Bool
+    /// The home screen is tinted or clear: iOS then keeps only how solid a colour is, so faces must be thin.
+    var flat = false
     private func p(_ l: UInt32, _ d: UInt32) -> RGB { RGB(dark ? d : l) }
     var card: RGB { p(0xffffff, 0x0c171d) }
     var card2: RGB { p(0xeaf2f3, 0x15262f) }
@@ -34,6 +36,10 @@ struct Ink {
     var body: RGB { p(0xa87300, 0xd28e05) }
     var good: RGB { p(0x008a17, 0x35c24a) }
     var warn: RGB { p(0xb87900, 0xfbb315) }
+    /// The ground of a widget with boxes, the boxes on it, and the empty part of a bar
+    var ground: RGB { p(0xdde7ea, 0x071015) }
+    var tile: Color { flat ? .white.opacity(0.12) : p(0xffffff, 0x15262f).c }
+    var track: Color { flat ? .white.opacity(0.2) : card3.c }
     /// deep, light, REM, awake
     var stages: [RGB] { dark ? [RGB(0x6a4ce2), RGB(0x9887ef), RGB(0xcfc6fb), RGB(0xe76624)] : [RGB(0x3f27a8), RGB(0x7a60e6), RGB(0xb3a5f3), RGB(0xe2611f)] }
     /// fitness, sleep, activity, heart, body with their share of the score
@@ -158,26 +164,30 @@ enum Art {
         }
     }
 
-    static func pulse(_ g: inout G, _ size: CGSize, _ hr: [[Double]], _ c: RGB) {
-        let v = hr.filter { $0.count > 1 }; guard v.count > 2, let lo0 = v.map({ $0[1] }).min(), let hi0 = v.map({ $0[1] }).max() else { return }
+    /// The pulse from midnight until now, over the whole width. Near points become one, so the line stays calm.
+    static func pulse(_ g: inout G, _ size: CGSize, _ hr: [[Double]], _ c: RGB, until: Double) {
+        let span = max(60, until), part = max(5, span / max(24, Double(size.width) / 3.2)), all = hr.filter { $0.count > 1 && $0[0] <= span }
+        let v: [[Double]] = Dictionary(grouping: all) { Int($0[0] / part) }.values.map { (q: [[Double]]) -> [Double] in
+            [q.reduce(0) { $0 + $1[0] } / Double(q.count), q.reduce(0) { $0 + $1[1] } / Double(q.count)]
+        }.sorted { $0[0] < $1[0] }
+        guard v.count > 2, let lo0 = v.map({ $0[1] }).min(), let hi0 = v.map({ $0[1] }).max() else { return }
         let lo = lo0 - 4, hi = hi0 + 4, w = Double(size.width), h = Double(size.height)
-        let p = v.map { (q: [Double]) -> CGPoint in let y = (q[1] - lo) / (hi - lo); return CGPoint(x: q[0] / 1440 * w, y: h - 3 - y * (h - 6)) }
+        let p = v.map { (q: [Double]) -> CGPoint in let y = (q[1] - lo) / (hi - lo); return CGPoint(x: 1.5 + q[0] / span * (w - 3), y: h - 3 - y * (h - 6)) }
         var q = Path(); soft(&q, p)
         var f = q; f.addLine(to: CGPoint(x: p[p.count - 1].x, y: size.height)); f.addLine(to: CGPoint(x: p[0].x, y: size.height)); f.closeSubpath()
         g.fill(f, with: .linearGradient(Gradient(colors: [c.a(0.32), c.a(0)]), startPoint: .zero, endPoint: CGPoint(x: 0, y: size.height)))
         g.stroke(q, with: .color(c.c), style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
     }
 
-    /// The stages of a night: awake on top, deep sleep below
-    static func night(_ g: inout G, _ size: CGSize, _ segs: [[Double]], _ ink: Ink, bar: Double = 12) {
+    /// The stages of a night: a quiet track for each one, awake on top, deep sleep below
+    static func night(_ g: inout G, _ size: CGSize, _ segs: [[Double]], _ ink: Ink) {
         let s = segs.filter { $0.count > 2 }; guard let a = s.first?[0], let b = s.last?[1], b > a else { return }
-        let lane = [3.0, 2, 1, 0], c = ink.stages, wide = Double(size.width), high = Double(size.height)
-        let X = { (t: Double) -> Double in (t - a) / (b - a) * wide }, Y = { (k: Int) -> Double in bar * 0.75 + lane[k] * (high - bar * 1.5) / 3 }
-        var old: Int?
+        let wide = Double(size.width), row = Double(size.height) / 4, bar = min(13, row * 0.72), c = ink.stages
+        let Y = { (k: Int) -> Double in (3.5 - Double(k)) * row - bar / 2 }
+        for k in 0..<4 { g.fill(Path(roundedRect: CGRect(x: 0, y: Y(k), width: wide, height: bar), cornerRadius: bar / 2), with: .color(c[k].a(ink.dark ? 0.16 : 0.12))) }
         for q in s {
-            let k = max(0, min(3, Int(q[2]))), x = X(q[0]), w = max(2, X(q[1]) - x)
-            if let o = old { var l = Path(); l.move(to: CGPoint(x: x, y: Y(o))); l.addLine(to: CGPoint(x: x, y: Y(k))); g.stroke(l, with: .linearGradient(Gradient(colors: [c[o].a(0.6), c[k].a(0.6)]), startPoint: CGPoint(x: 0, y: Y(o)), endPoint: CGPoint(x: 0, y: Y(k))), lineWidth: 1.5) }
-            g.fill(Path(roundedRect: CGRect(x: x, y: Y(k) - bar / 2, width: w, height: bar), cornerRadius: min(4, w / 2)), with: .color(c[k].c)); old = k
+            let k = max(0, min(3, Int(q[2]))), w = max(3, (q[1] - q[0]) / (b - a) * wide), x = min(wide - w, (q[0] - a) / (b - a) * wide)
+            g.fill(Path(roundedRect: CGRect(x: x, y: Y(k), width: w, height: bar), cornerRadius: min(bar / 2, w / 2, 4)), with: .color(c[k].c))
         }
     }
 
@@ -193,7 +203,7 @@ enum Art {
     /// The last year as a ridge, coloured by what the score is made of, and the next camp
     static func climb(_ g: inout G, _ size: CGSize, _ f: VFeed, _ ink: Ink) {
         let w = Double(size.width), h = Double(size.height), row = f.hist.filter { $0.count > 6 && $0[0] != nil && $0[1] != nil }
-        g.fill(Path(CGRect(origin: .zero, size: size)), with: .linearGradient(Gradient(colors: ink.dark ? [RGB(0x0a1c33).c, RGB(0x0a2a33).c] : [RGB(0xbfdcea).c, RGB(0xeaf3f3).c]), startPoint: .zero, endPoint: CGPoint(x: 0, y: h)))
+        if !ink.flat { g.fill(Path(CGRect(origin: .zero, size: size)), with: .linearGradient(Gradient(colors: ink.dark ? [RGB(0x0a1c33).c, RGB(0x0a2a33).c] : [RGB(0xbfdcea).c, RGB(0xeaf3f3).c]), startPoint: .zero, endPoint: CGPoint(x: 0, y: h))) }
         guard row.count > 2, let t0 = row[0][0], let t1 = row[row.count - 1][0], t1 > t0 else { return }
         let now = f.exact ?? row[row.count - 1][1] ?? 0, gain = f.camp?.gain ?? 2, lo = (row.compactMap { $0[1] }.min() ?? 0) - 12, hi = now + gain + 6, cut = w * 0.7
         let X = { (d: Double) -> Double in (d - t0) / (t1 - t0) * cut }, Y = { (v: Double) -> Double in h - (v - lo) / (hi - lo) * (h - 62) }

@@ -24,6 +24,8 @@ enum VKind: String, CaseIterable {
     /// The page of the app that a tap opens
     var page: String { ["everything": "", "lab": "scan", "hologram": "scan", "clock": "", "factory": "day", "heart": "heart", "oxygen": "heart", "night": "sleep", "climb": "improve", "pills": "meds", "dna": "age", "battery": "ready"][rawValue] ?? "" }
     var bleed: Bool { self == .climb }
+    /// Made of boxes: they need an even ground, or some of them fade into it
+    var boxes: Bool { [.everything, .lab, .pills].contains(self) }
     func tone(_ i: Ink) -> RGB { switch self { case .heart: i.heart; case .oxygen: i.fit; case .night, .dna: i.sleep; default: i.accent } }
 }
 
@@ -34,7 +36,7 @@ func oclock(_ h: Double) -> String { let m = ((Int((h * 60).rounded()) % 1440) +
 
 struct VBack: View {
     let kind: VKind, ink: Ink
-    var body: some View { ZStack { ink.card.c; RadialGradient(colors: [kind.tone(ink).a(ink.dark ? 0.2 : 0.16), kind.tone(ink).a(0)], center: UnitPoint(x: 0.2, y: 0), startRadius: 0, endRadius: 330) } }
+    var body: some View { ZStack { if kind.boxes { ink.ground.c } else { ink.card.c; RadialGradient(colors: [kind.tone(ink).a(ink.dark ? 0.2 : 0.16), kind.tone(ink).a(0)], center: UnitPoint(x: 0.2, y: 0), startRadius: 0, endRadius: 330) } } }
 }
 
 struct VBoard: View {
@@ -43,7 +45,9 @@ struct VBoard: View {
     /// Makes a medicine something to tick. It gets both faces, open and taken. Without it a tap opens the app.
     var press: ((VPill, @escaping (Bool) -> AnyView) -> AnyView)? = nil
     @Environment(\.colorScheme) private var scheme
-    private var ink: Ink { Ink(dark: scheme == .dark) }
+    /// The home screen is tinted or clear
+    var flat = false
+    private var ink: Ink { Ink(dark: flat || scheme == .dark, flat: flat) }
 
     var body: some View {
         if let c = got.code { ask(c) } else if let f = got.feed {
@@ -86,7 +90,7 @@ struct VBoard: View {
     // MARK: small parts
 
     private func label(_ symbol: String, _ t: String, _ c: RGB, _ size: CGFloat = 13) -> some View {
-        HStack(spacing: 5) { Image(systemName: symbol).font(.system(size: size, weight: .bold)).foregroundStyle(c.c); Text(t).font(.system(size: size, weight: .bold)).foregroundStyle(ink.ink2.c) }.lineLimit(1).minimumScaleFactor(0.75)
+        HStack(spacing: 5) { Image(systemName: symbol).font(.system(size: size, weight: .bold)).foregroundStyle(c.c); Text(t).font(.system(size: size, weight: .bold)).foregroundStyle(ink.ink2.c) }.lineLimit(1).minimumScaleFactor(0.75).frame(height: size * 1.4)
     }
     private func num(_ v: String, _ u: String = "", _ size: CGFloat = 30) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -96,9 +100,12 @@ struct VBoard: View {
     }
     private func small(_ t: String, _ size: CGFloat = 12.5, _ lines: Int = 2) -> some View { Text(LocalizedStringKey(t)).font(.system(size: size, weight: .medium)).foregroundStyle(ink.ink2.c).lineLimit(lines).minimumScaleFactor(0.75) }
     private func bar(_ x: Double, _ c: RGB, _ h: CGFloat = 9) -> some View {
-        GeometryReader { g in ZStack(alignment: .leading) { Capsule().fill(ink.card3.c); Capsule().fill(c.c).frame(width: max(h, g.size.width * min(1, max(0, x)))) } }.frame(height: h)
+        GeometryReader { g in ZStack(alignment: .leading) { Capsule().fill(ink.track); Capsule().fill(c.c).frame(width: max(h, g.size.width * min(1, max(0, x)))) } }.frame(height: h)
     }
-    private func tile<V: View>(_ v: V) -> some View { v.padding(10).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).background(ink.card2.a(0.8), in: RoundedRectangle(cornerRadius: 18, style: .continuous)) }
+    private func tile<V: View>(_ v: V) -> some View { v.padding(10).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).background(ink.tile, in: RoundedRectangle(cornerRadius: 21, style: .continuous)) }
+    private func ends(_ t: String) -> some View { Text(t).font(.system(size: 9.5, weight: .semibold)).foregroundStyle(ink.ink3.c).lineLimit(1).monospacedDigit() }
+    /// The colour of a stage beside its time
+    private func key(_ stage: Int, _ t: String) -> some View { HStack(spacing: 5) { Circle().fill(ink.stages[stage].c).frame(width: 7, height: 7); small(t, 11.5, 1) } }
     private func beats(_ f: VFeed) -> String { f.beats(now).map { n0(($0 / 100).rounded() * 100) } ?? "–" }
     private func total(_ f: VFeed) -> Double { f.today(now) ? f.total : 0 }
 
@@ -141,7 +148,7 @@ struct VBoard: View {
             Canvas { g, s in Art.glow(&g, s.width / 2, s.height / 2, 80, ink.heart, 0.4); Art.organ(&g, s.width / 2, s.height / 2 + 2, 108, 54, ink, ink.heart2, ink.heart, n: 30, tilt: 0.2, levels: Art.heartLevel) }.frame(width: 138)
             VStack(alignment: .leading, spacing: 2) {
                 label("heart.fill", "Your heart today", ink.heart); num(beats(f)); small("beats since midnight, about")
-                Canvas { g, s in if f.today(now) { Art.pulse(&g, s, f.hr, ink.heart2) } }.frame(height: 38)
+                Canvas { g, s in if f.today(now) { Art.pulse(&g, s, f.hr, ink.heart2, until: VDay.hour(now) * 60) } }.frame(height: 38)
                 small("at rest **\(f.rhr.map(n0) ?? "–")** · HRV **\(f.hrv.map(n0) ?? "–")** ms")
             }.padding(.trailing, 15)
         }.frame(maxHeight: .infinity)
@@ -165,7 +172,10 @@ struct VBoard: View {
                 VStack(alignment: .leading, spacing: 1) { label("moon.fill", nightName, ink.sleep); num(f.night.map { hm($0.hours) } ?? "–", f.night == nil ? "" : "min") }
                 Spacer(); VStack(alignment: .trailing, spacing: 2) { small("deep **\(sum(f, 0))**"); small("REM **\(sum(f, 2))**") }
             }
-            Canvas { g, s in Art.night(&g, s, f.night?.segs ?? [], ink) }
+            HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: 0) { ForEach(["Awake", "REM", "Light", "Deep"], id: \.self) { ends($0).frame(maxHeight: .infinity) } }
+                Canvas { g, s in Art.night(&g, s, f.night?.segs ?? [], ink) }
+            }
             small("Deep sleep: body. REM: memory and mood", 11.5)
         }.padding(.horizontal, 16).padding(.vertical, 13)
     }
@@ -193,7 +203,7 @@ struct VBoard: View {
         ZStack(alignment: .topLeading) {
             Canvas { g, s in Art.climb(&g, s, f, ink) }
             VStack(alignment: .leading, spacing: 1) { label("mountain.2.fill", "Health score", ink.accent); num(f.score.map(n0) ?? "–"); small(f.camp.map { "next camp **+\(n1($0.gain))**" } ?? "at the top") }.padding(15)
-            if let c = f.camp { Text(c.title).font(.system(size: 12, weight: .bold)).foregroundStyle(ink.ink.c).lineLimit(2).padding(.horizontal, 10).padding(.vertical, 6).background(ink.card.a(0.84), in: RoundedRectangle(cornerRadius: 12)).frame(maxWidth: 170, alignment: .trailing).padding(12).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing) }
+            if let c = f.camp { Text(c.title).font(.system(size: 12, weight: .bold)).foregroundStyle(ink.ink.c).lineLimit(2).padding(.horizontal, 10).padding(.vertical, 6).background(ink.flat ? Color.white.opacity(0.2) : ink.card.a(0.84), in: RoundedRectangle(cornerRadius: 12)).frame(maxWidth: 170, alignment: .trailing).padding(12).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing) }
         }
     }
     private func factory(_ f: VFeed) -> some View {
@@ -230,8 +240,8 @@ struct VBoard: View {
     }
     private func pillFace(_ p: VPill, _ done: Bool, _ on: Bool, _ size: CGFloat) -> some View {
         VStack(spacing: 3) {
-            Image(systemName: done ? "checkmark" : p.state == "skipped" ? "minus" : "pills.fill").font(.system(size: size * 0.45, weight: .bold)).foregroundStyle(done || on ? ink.card.c : ink.accent.c)
-                .frame(width: size, height: size).background(done ? ink.good.c : on ? ink.accent.c : ink.accent.a(0.16), in: RoundedRectangle(cornerRadius: size * 0.35, style: .continuous))
+            Image(systemName: done ? "checkmark" : p.state == "skipped" ? "minus" : "pills.fill").font(.system(size: size * 0.45, weight: .bold)).foregroundStyle(ink.flat ? Color.white : done || on ? ink.card.c : ink.accent.c)
+                .frame(width: size, height: size).background(ink.flat ? Color.white.opacity(done || on ? 0.32 : 0.14) : done ? ink.good.c : on ? ink.accent.c : ink.accent.a(0.16), in: RoundedRectangle(cornerRadius: size * 0.35, style: .continuous))
             Text(p.time).font(.system(size: 13.5, weight: .bold)).foregroundStyle(ink.ink.c); Text(p.name).font(.system(size: 11, weight: .medium)).foregroundStyle(ink.ink2.c).lineLimit(1)
         }.frame(maxWidth: .infinity).accessibilityElement(children: .ignore).accessibilityLabel("\(p.name) \(p.time), \(done ? "taken" : on ? "tick as taken" : "later")")
     }
@@ -242,7 +252,7 @@ struct VBoard: View {
         VStack(spacing: 9) {
             pillHead(f)
             if !f.today(now) || f.meds.isEmpty { Spacer(); small(f.today(now) ? "Nothing to take today. Add medicines in the app." : "Opens a new day soon"); Spacer() } else {
-                HStack(spacing: 9) { ForEach(row(f, 3)) { p in pill(p, f, 40).padding(.vertical, 9).frame(maxHeight: .infinity).background(ink.card2.a(0.8), in: RoundedRectangle(cornerRadius: 18, style: .continuous)) } }
+                HStack(spacing: 9) { ForEach(row(f, 3)) { p in pill(p, f, 40).padding(.vertical, 9).frame(maxHeight: .infinity).background(ink.tile, in: RoundedRectangle(cornerRadius: 18, style: .continuous)) } }
             }
         }.padding(15)
     }
@@ -250,7 +260,7 @@ struct VBoard: View {
     // MARK: whole pages (iOS 27)
 
     private func cell(_ l: String, _ v: String, _ s: String) -> some View {
-        VStack(alignment: .leading, spacing: 1) { small(l, 11, 1); num(v, "", 17); small(s, 10.5, 1) }.padding(9).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).background(ink.card2.a(0.8), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        VStack(alignment: .leading, spacing: 1) { small(l, 11, 1); num(v, "", 17); small(s, 10.5, 1) }.padding(9).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).background(ink.tile, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
     private func lab(_ f: VFeed) -> some View {
         let next = f.today(now) ? f.meds.first { $0.state.isEmpty } : nil
@@ -276,13 +286,14 @@ struct VBoard: View {
             HStack(spacing: 7) {
                 tile(VStack(alignment: .leading, spacing: 1) {
                     label("heart.fill", "Heart", ink.heart); num(f.rhr.map(n0) ?? "–", "at rest", 25)
-                    Canvas { g, s in if f.today(now) { Art.pulse(&g, s, f.hr, ink.heart2) } }.frame(maxHeight: .infinity)
+                    Canvas { g, s in if f.today(now) { Art.pulse(&g, s, f.hr, ink.heart2, until: VDay.hour(now) * 60) } }.frame(maxHeight: .infinity).padding(.top, 4)
+                    HStack { ends("0:00"); Spacer(); ends(oclock(VDay.hour(now))) }.padding(.bottom, 3)
                     small("**\(beats(f))** beats", 11.5); small("HRV **\(f.hrv.map(n0) ?? "–")** ms", 11.5)
                 })
                 tile(VStack(alignment: .leading, spacing: 1) {
                     label("moon.fill", nightName, ink.sleep); num(f.night.map { hm($0.hours) } ?? "–", "", 25)
-                    Canvas { g, s in Art.night(&g, s, f.night?.segs ?? [], ink, bar: 9) }.frame(maxHeight: .infinity)
-                    small("deep **\(sum(f, 0))**", 11.5); small("REM **\(sum(f, 2))**", 11.5)
+                    Canvas { g, s in Art.night(&g, s, f.night?.segs ?? [], ink) }.frame(maxHeight: .infinity).padding(.top, 4).padding(.bottom, 5)
+                    key(0, "deep **\(sum(f, 0))**"); key(2, "REM **\(sum(f, 2))**")
                 })
             }.frame(maxHeight: .infinity).layoutPriority(1)
             HStack(spacing: 7) {

@@ -39,6 +39,7 @@ struct VProvider: TimelineProvider {
             let more: [Double] = if quick { [] } else { switch kind { case .heart, .factory: [10, 20, 30, 45, 60, 90, 120]; case .clock: [15, 30, 60, 120]; case .everything: [30, 90]; default: [60, 180] } }
             var days = more.map { now.addingTimeInterval($0 * 60) }
             let l = days.last ?? now; if l < midnight { days.append(max(midnight, l.addingTimeInterval(60))) }
+            if let t = VDay.turn(after: now) { days.append(t); days.sort() }                 // light in the morning, dark in the evening, also without a new answer
             completion(Timeline(entries: ([now] + days).map { VMoment(date: $0, got: got) }, policy: .after(now.addingTimeInterval(got.code != nil ? 5 * 60 : got.trouble != nil || quick ? 10 * 60 : 30 * 60))))
         }
     }
@@ -47,12 +48,15 @@ struct VProvider: TimelineProvider {
 struct VFace: View {
     let m: VMoment, kind: VKind
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.widgetRenderingMode) private var mode
+    private var dark: Bool { switch m.got.feed?.look { case "dark": true; case "light": false; default: scheme == .dark || VDay.night(m.date) } }
     var body: some View {
-        VBoard(kind: kind, got: m.got, now: m.date, press: { p, face in AnyView(Toggle(isOn: p.done, intent: TickIntent(p, m.got.feed?.day ?? "", kind.rawValue)) { EmptyView() }.toggleStyle(TickStyle(face: face)).disabled(p.done)) })
+        VBoard(kind: kind, got: m.got, now: m.date, press: { p, face in AnyView(Toggle(isOn: p.done, intent: TickIntent(p, m.got.feed?.day ?? "", kind.rawValue)) { EmptyView() }.toggleStyle(TickStyle(face: face)).disabled(p.done)) }, flat: mode != .fullColor)
+            .environment(\.colorScheme, dark ? .dark : .light)
             .privacySensitive()
             .contentTransition(.identity).transaction { $0.animation = nil }                  // a tick is there at once, without a fade
             .widgetURL(URL(string: "myhealth://open/" + (m.got.code != nil ? "widgets" : kind.page)))
-            .containerBackground(for: .widget) { VBack(kind: kind, ink: Ink(dark: scheme == .dark)) }
+            .containerBackground(for: .widget) { VBack(kind: kind, ink: Ink(dark: dark)) }
     }
 }
 /// iOS keeps both faces of a switch and shows the other one at the tap, long before the Pi has answered. If the tick did not arrive, the next picture takes it back.
